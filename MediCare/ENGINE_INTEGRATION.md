@@ -8,8 +8,8 @@
 
 Install in editable mode into your target project's virtual environment (or copy the `rxhandbd/` folder + `checkpoints/` + `data/bd_medicines.sqlite` into your project):
 
-```powershell
-pip install -e "C:\Users\HP\OneDrive\Desktop\model 2.0"
+```bash
+pip install -e .
 ```
 
 ### Quick Start

@@ -1,10 +1,10 @@
 {
   "checkpoints": [
-    "C:\\Users\\HP\\OneDrive\\Desktop\\MODEL\\checkpoints\\best_model.pt",
-    "C:\\Users\\HP\\OneDrive\\Desktop\\MODEL\\checkpoints\\serescrnn_f1.pt",
-    "C:\\Users\\HP\\OneDrive\\Desktop\\MODEL\\checkpoints\\serescrnn_lstm_f2.pt",
-    "C:\\Users\\HP\\OneDrive\\Desktop\\MODEL\\checkpoints\\hybrid64_f3.pt",
-    "C:\\Users\\HP\\OneDrive\\Desktop\\MODEL\\checkpoints\\hybrid64_lstm_f4.pt"
+    "checkpoints/best_model.pt",
+    "checkpoints/serescrnn_f1.pt",
+    "checkpoints/serescrnn_lstm_f2.pt",
+    "checkpoints/hybrid64_f3.pt",
+    "checkpoints/hybrid64_lstm_f4.pt"
   ],
   "weights": [
     0.1,

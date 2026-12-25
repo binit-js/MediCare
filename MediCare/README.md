@@ -21,9 +21,9 @@ By default, `PrescriptionRecognizer` runs a **5-model multi-resolution ensemble*
 
 See [ENGINE_INTEGRATION.md](ENGINE_INTEGRATION.md) for full details. Quick summary:
 
-```powershell
+```bash
 # Install into any Python project's environment
-pip install -e "C:\Users\HP\OneDrive\Desktop\model 2.0"
+pip install -e .
 ```
 
 ```python
@@ -36,21 +36,19 @@ print(res["prediction"], res["verification"]["status"])
 
 Or run as a standalone headless REST API for React / Node.js / Flutter / any backend:
 
-```powershell
-& "C:\Users\HP\.gemini\antigravity\scratch\rxhandbd-ml\.venv\Scripts\rxhandbd.exe" serve --port 8000
+```bash
+rxhandbd serve --port 8000
 ```
 
 ## Usage (Local Repo Scripts)
 
-Use the configured Python environment (`C:\Users\HP\.gemini\antigravity\scratch\rxhandbd-ml\.venv\Scripts\python.exe`):
-
-```powershell
+```bash
 # Evaluate 5-model ensemble on Test_Set
-& "C:\Users\HP\.gemini\antigravity\scratch\rxhandbd-ml\.venv\Scripts\python.exe" evaluate.py
+python evaluate.py
 
 # Predict on one or more images (5-model open-vocab ensemble + Char 4-gram LM)
-& "C:\Users\HP\.gemini\antigravity\scratch\rxhandbd-ml\.venv\Scripts\python.exe" predict.py "C:\Users\HP\.gemini\antigravity\scratch\rxhandbd-ml\data\RxHandBD-ML\Test_Set\P0004.jpg"
+python predict.py path/to/Test_Set/P0004.jpg
 
 # Predict with training-lexicon rescoring enabled
-& "C:\Users\HP\.gemini\antigravity\scratch\rxhandbd-ml\.venv\Scripts\python.exe" predict.py --lexicon "C:\Users\HP\.gemini\antigravity\scratch\rxhandbd-ml\data\RxHandBD-ML\Test_Set\P0004.jpg"
+python predict.py --lexicon path/to/Test_Set/P0004.jpg
 ```

@@ -1,9 +1,10 @@
+import os
 from dataclasses import dataclass
 from pathlib import Path
 
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
-DEFAULT_DATA_DIR = Path(r"C:\Users\HP\.gemini\antigravity\scratch\rxhandbd-ml\data\RxHandBD-ML")
+DEFAULT_DATA_DIR = Path(os.environ.get("RXHANDBD_DATA_DIR", PROJECT_ROOT / "data" / "RxHandBD-ML"))
 CHECKPOINTS_DIR = PROJECT_ROOT / "checkpoints"
 OUTPUTS_DIR = PROJECT_ROOT / "outputs"
 
