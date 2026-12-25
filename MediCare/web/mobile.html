@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#f7f8f5" />
+  <title>MediCare · Mobile App Reference (390×844)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f7f8f5;
+      --surface: #ffffff;
+      --surface-2: #e8f0eb;
+      --primary: #123d35;
+      --accent: #0d9488;
+      --text: #172b2a;
+      --muted: #697873;
+      --border: #e1e8e3;
+      --ok: #15803d;
+      --warn: #b45309;
+      --bad: #b91c1c;
+      --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+      --font: "Inter", system-ui, -apple-system, sans-serif;
+      --mono: "JetBrains Mono", ui-monospace, monospace;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      min-height: 100dvh;
+      background: #edf1ee;
+      color: var(--text);
+      font-family: var(--font);
+      -webkit-tap-highlight-color: transparent;
+      overscroll-behavior: none;
+    }
+
+    .ref-shell {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 28px 24px 48px;
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 44px;
+      align-items: start;
+    }
+
+    .ref-sidebar {
+      position: sticky;
+      top: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .ref-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 18px;
+    }
+
+    .ref-brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--primary);
+      color: #fff;
+      display: grid;
+      place-items: center;
+    }
+
+    .ref-sidebar h1 {
+      margin: 0;
+      font-size: 28px;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      color: var(--primary);
+    }
+
+    .ref-sidebar p {
+      margin: 0;
+      font-size: 14.5px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .screen-selector {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .screen-btn {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: border-color 140ms var(--ease-out), background-color 140ms var(--ease-out), transform 100ms var(--ease-out);
+    }
+
+    .screen-btn:active { transform: scale(0.98); }
+    .screen-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .spec-box {
+      padding: 14px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--muted);
+      display: grid;
+      gap: 6px;
+    }
+
+    .spec-box strong { color: var(--primary); }
+
+    /* Mobile Device Frame (390×844 reference) */
+    .device-stage {
+      display: flex;
+      justify-content: center;
+    }
+
+    .phone-frame {
+      width: 390px;
+      height: 844px;
+      border-radius: 46px;
+      background: #0e1d1a;
+      padding: 12px;
+      box-shadow: 0 28px 64px rgba(18, 61, 53, 0.22);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .phone-screen {
+      flex: 1;
+      border-radius: 36px;
+      background: var(--bg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    .phone-status {
+      height: 44px;
+      padding: 12px 24px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .dynamic-pill {
+      width: 96px;
+      height: 24px;
+      border-radius: 999px;
+      background: #0e1d1a;
+    }
+
+    .phone-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px 18px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .m-screen { display: none; flex-direction: column; gap: 14px; }
+    .m-screen.active { display: flex; }
+
+    .m-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .m-title {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: var(--primary);
+    }
+
+    .m-sub {
+      margin: 3px 0 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .m-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .m-card-forest {
+      background: var(--primary);
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 18px;
+    }
+
+    .m-pill {
+      display: inline-flex;
+      align-items: center;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      color: var(--primary);
+      width: fit-content;
+    }
+
+    .m-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      border-radius: 10px;
+      border: none;
+      background: var(--primary);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .m-btn-teal {
+      background: var(--accent);
+    }
+
+    .m-btn-outline {
+      background: var(--surface);
+      color: var(--primary);
+      border: 1px solid var(--border);
+    }
+
+    .m-input {
+      width: 100%;
+      font-family: inherit;
+      font-size: 16px;
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+    }
+
+    .m-quick-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .m-tile {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 13px;
+      text-align: left;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .m-tile strong {
+      display: block;
+      font-size: 13.5px;
+      color: var(--primary);
+    }
+
+    .m-tile span {
+      display: block;
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .phone-tabbar {
+      height: 74px;
+      padding: 6px 8px 18px;
+      background: rgba(255, 255, 255, 0.96);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      flex-shrink: 0;
+    }
+
+    .phone-tab {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 10.5px;
+      font-weight: 600;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .phone-tab.active { color: var(--primary); }
+    .phone-tab svg { width: 19px; height: 19px; }
+
+    @media (max-width: 900px) {
+      .ref-shell {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+      .ref-sidebar { position: static; }
+    }
+
+    @media (max-width: 460px) {
+      body { background: var(--bg); }
+      .ref-shell { padding: 0; }
+      .ref-sidebar { display: none; }
+      .phone-frame {
+        width: 100%;
+        height: 100dvh;
+        border-radius: 0;
+        padding: 0;
+        box-shadow: none;
+        background: var(--bg);
+      }
+      .phone-screen { border-radius: 0; }
+      .phone-status { display: none; }
+      .phone-tabbar {
+        padding-bottom: max(10px, env(safe-area-inset-bottom));
+        height: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="ref-shell">
+    <!-- Left Reference Specs -->
+    <aside class="ref-sidebar">
+      <a href="/" class="ref-brand">
+        <span class="ref-brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg>
+        </span>
+        <span>MediCare Mobile Reference</span>
+      </a>
+      <h1>Mobile-first clinical UX at 390×844.</h1>
+      <p>Interactive mobile architecture built with 44px minimum touch targets, 16px input sizing, capability-gated hover, and direct links into the live MediCare backend.</p>
+
+      <div class="screen-selector" role="tablist" aria-label="Mobile screen switcher">
+        <button type="button" class="screen-btn active" data-mscreen="home"><span>01 · Home &amp; Overview</span><span>→</span></button>
+        <button type="button" class="screen-btn" data-mscreen="scanner"><span>02 · Prescription Scanner</span><span>→</span></button>
+        <button type="button" class="screen-btn" data-mscreen="medicines"><span>03 · Medicine Explorer</span><span>→</span></button>
+        <button type="button" class="screen-btn" data-mscreen="vitals"><span>04 · Health Tracker</span><span>→</span></button>
+        <button type="button" class="screen-btn" data-mscreen="vault"><span>05 · Emergency Card &amp; Vault</span><span>→</span></button>
+        <button type="button" class="screen-btn" data-mscreen="care"><span>06 · Find Care &amp; 999</span><span>→</span></button>
+      </div>
+
+      <div class="spec-box">
+        <div><strong>Viewport:</strong> 390×844 (iOS / Android reference)</div>
+        <div><strong>Safe Areas:</strong> <code>100dvh</code> + <code>env(safe-area-inset-bottom)</code></div>
+        <div><strong>Inputs:</strong> 16px min font size (prevents Safari zoom)</div>
+        <div><strong>Live Backend:</strong> Medicine search &amp; hotlines query live APIs</div>
+      </div>
+
+      <a href="/" class="m-btn m-btn-outline">← Back to Desktop Web App</a>
+    </aside>
+
+    <!-- Right Interactive 390x844 Phone Frame -->
+    <div class="device-stage">
+      <div class="phone-frame">
+        <div class="phone-screen">
+          <div class="phone-status" aria-hidden="true">
+            <span>9:41</span>
+            <div class="dynamic-pill"></div>
+            <span>5G · 100%</span>
+          </div>
+
+          <div class="phone-scroll">
+            <!-- Screen 1: Mobile Home -->
+            <section class="m-screen active" id="ms-home">
+              <div class="m-header">
+                <div>
+                  <h2 class="m-title">MediCare</h2>
+                  <p class="m-sub">Healthcare, made clearer.</p>
+                </div>
+                <a href="/#login" class="m-pill" style="text-decoration:none;">Sign In</a>
+              </div>
+
+              <div class="m-card-forest">
+                <span class="m-pill" style="background:rgba(255,255,255,0.14);color:#fff;">Prescription OCR Ready</span>
+                <h3 style="margin:10px 0 6px;font-size:19px;line-height:1.2;">Scan a prescription or medicine label</h3>
+                <p style="margin:0 0 14px;font-size:13px;color:rgba(255,255,255,0.78);">5-model handwriting recognizer + DGDA/MedEx &amp; NIH/FDA checks.</p>
+                <a href="/#scanner" class="m-btn m-btn-teal">Open Camera / Upload</a>
+              </div>
+
+              <div class="m-quick-grid">
+                <button type="button" class="m-tile" data-mscreen-jump="medicines">
+                  <strong>Medicines</strong>
+                  <span>53,107 BD items</span>
+                </button>
+                <button type="button" class="m-tile" data-mscreen-jump="vitals">
+                  <strong>Vitals Log</strong>
+                  <span>BP, sugar, temp</span>
+                </button>
+                <button type="button" class="m-tile" data-mscreen-jump="vault">
+                  <strong>Emergency Card</strong>
+                  <span>Blood group &amp; ICE</span>
+                </button>
+                <button type="button" class="m-tile" data-mscreen-jump="care">
+                  <strong>Find Care</strong>
+                  <span>Hospitals &amp; 999</span>
+                </button>
+              </div>
+
+              <div class="m-card">
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                  <strong style="font-size:14px;color:var(--primary);">Latest Vitals Snapshot</strong>
+                  <span class="m-pill" style="background:rgba(21,128,61,0.1);color:var(--ok);">Normal</span>
+                </div>
+                <div style="display:flex;justify-content:space-between;font-size:13px;color:var(--muted);">
+                  <span>BP: <strong style="color:var(--text);">118/76 mmHg</strong></span>
+                  <span>Glucose: <strong style="color:var(--text);">96 mg/dL</strong></span>
+                </div>
+              </div>
+            </section>
+
+            <!-- Screen 2: Scanner -->
+            <section class="m-screen" id="ms-scanner">
+              <div>
+                <h2 class="m-title">Prescription Scanner</h2>
+                <p class="m-sub">Crop a medicine line or transcribe a full Rx page.</p>
+              </div>
+              <div class="m-card">
+                <span class="m-pill">Sample OCR Output</span>
+                <div style="font-family:Georgia,serif;font-style:italic;font-size:20px;padding:10px;background:var(--bg);border-radius:8px;border:1px dashed var(--border);">
+                  Tab. Seclo 20mg
+                </div>
+                <div style="display:flex;justify-content:space-between;font-size:13px;">
+                  <span>Recognized Brand</span>
+                  <strong style="font-family:var(--mono);color:var(--primary);">Seclo 20</strong>
+                </div>
+                <div style="display:flex;justify-content:space-between;font-size:13px;">
+                  <span>Uncertain Token</span>
+                  <span style="background:rgba(180,83,9,0.12);color:var(--warn);padding:1px 7px;border-radius:5px;font-family:var(--mono);font-size:12px;">1+0+1 · check</span>
+                </div>
+                <div style="display:flex;gap:8px;">
+                  <a href="/#scanner" class="m-btn m-btn-teal" style="flex:1;">Camera Scan</a>
+                  <a href="/#scanner" class="m-btn" style="flex:1;">Upload Photo</a>
+                </div>
+              </div>
+            </section>
+
+            <!-- Screen 3: Medicine Explorer (Live API Search!) -->
+            <section class="m-screen" id="ms-medicines">
+              <div>
+                <h2 class="m-title">Medicine Explorer</h2>
+                <p class="m-sub">Live lookup from local Bangladesh DGDA + MedEx catalog.</p>
+              </div>
+              <div style="display:flex;gap:8px;">
+                <input type="search" id="mobileMedQuery" class="m-input" placeholder="Search Napa, Seclo, Omeprazole..." />
+                <button type="button" id="mobileMedBtn" class="m-btn" style="padding:0 16px;">Go</button>
+              </div>
+              <div id="mobileMedResults" style="display:flex;flex-direction:column;gap:8px;">
+                <div class="m-card"><span class="m-sub">Tap Go or type a medicine name to query live database.</span></div>
+              </div>
+            </section>
+
+            <!-- Screen 4: Health Tracker -->
+            <section class="m-screen" id="ms-vitals">
+              <div>
+                <h2 class="m-title">Health Tracker</h2>
+                <p class="m-sub">BP, glucose, temperature, and weight trends.</p>
+              </div>
+              <div class="m-card-forest">
+                <div style="font-size:12px;opacity:0.75;">Blood Pressure Trend</div>
+                <div style="font-size:24px;font-weight:700;margin:4px 0 8px;">118 / 76 mmHg</div>
+                <svg width="100%" height="48" viewBox="0 0 240 48" fill="none"><path d="M6 34 L48 28 L92 31 L136 20 L180 22 L232 14" stroke="#5eead4" stroke-width="2.5" stroke-linecap="round"/></svg>
+              </div>
+              <a href="/#vitals" class="m-btn">Log New Reading in Vitals Tracker</a>
+            </section>
+
+            <!-- Screen 5: Emergency Card & Vault -->
+            <section class="m-screen" id="ms-vault">
+              <div>
+                <h2 class="m-title">Health Records</h2>
+                <p class="m-sub">Emergency card &amp; personal medical vault.</p>
+              </div>
+              <div class="m-card" style="border:2px solid var(--bad);">
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                  <strong style="font-size:12px;color:var(--bad);">MEDICAL EMERGENCY CARD</strong>
+                  <span style="font-family:var(--mono);font-weight:700;padding:4px 10px;border-radius:8px;background:rgba(185,28,28,0.1);color:var(--bad);">O+</span>
+                </div>
+                <strong style="font-size:16px;">Personal Profile Sync</strong>
+                <div style="padding:8px 10px;border-radius:8px;background:rgba(180,83,9,0.1);color:#78350f;font-size:12.5px;">
+                  <strong>Allergies:</strong> Configure in your Health Vault
+                </div>
+                <a href="/#vault" class="m-btn">Edit &amp; Print Emergency Card</a>
+              </div>
+            </section>
+
+            <!-- Screen 6: Find Care -->
+            <section class="m-screen" id="ms-care">
+              <div>
+                <h2 class="m-title">Find Healthcare</h2>
+                <p class="m-sub">Emergency helplines &amp; nearby facilities.</p>
+              </div>
+              <a href="tel:999" class="m-btn" style="background:var(--bad);">Call 999 · National Emergency</a>
+              <a href="tel:16263" class="m-btn m-btn-outline">Call 16263 · Shastho Batayon</a>
+              <a href="/#healthcare" class="m-btn m-btn-teal">Open Interactive Map &amp; Nearby Finder</a>
+            </section>
+          </div>
+
+          <nav class="phone-tabbar" aria-label="Mobile app tabs">
+            <button type="button" class="phone-tab active" data-mscreen="home">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+              <span>Home</span>
+            </button>
+            <button type="button" class="phone-tab" data-mscreen="scanner">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 12h10"/></svg>
+              <span>Scan</span>
+            </button>
+            <button type="button" class="phone-tab" data-mscreen="medicines">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/></svg>
+              <span>Meds</span>
+            </button>
+            <button type="button" class="phone-tab" data-mscreen="vitals">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+              <span>Vitals</span>
+            </button>
+            <button type="button" class="phone-tab" data-mscreen="vault">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M12 18v-6M9 15h6"/></svg>
+              <span>Vault</span>
+            </button>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      const screens = document.querySelectorAll(".m-screen");
+      const btns = document.querySelectorAll("[data-mscreen]");
+      const jumps = document.querySelectorAll("[data-mscreen-jump]");
+
+      function showMobileScreen(key) {
+        screens.forEach((s) => s.classList.toggle("active", s.id === `ms-${key}`));
+        btns.forEach((b) => b.classList.toggle("active", b.dataset.mscreen === key));
+      }
+
+      btns.forEach((b) => b.addEventListener("click", () => showMobileScreen(b.dataset.mscreen)));
+      jumps.forEach((b) => b.addEventListener("click", () => showMobileScreen(b.dataset.mscreenJump)));
+
+      const qInput = document.getElementById("mobileMedQuery");
+      const qBtn = document.getElementById("mobileMedBtn");
+      const qRes = document.getElementById("mobileMedResults");
+
+      async function searchMobileMeds() {
+        const q = (qInput.value || "").trim() || "Napa";
+        qRes.innerHTML = '<div class="m-card"><span class="m-sub">Searching catalog...</span></div>';
+        try {
+          const resp = await fetch(`/api/directory/medicines?q=${encodeURIComponent(q)}&limit=8`);
+          const data = await resp.json();
+          const items = data.results || [];
+          qRes.innerHTML = "";
+          if (!items.length) {
+            qRes.innerHTML = '<div class="m-card"><span class="m-sub">No matching products found.</span></div>';
+            return;
+          }
+          items.forEach((m) => {
+            const card = document.createElement("div");
+            card.className = "m-card";
+            card.style.cursor = "pointer";
+            card.innerHTML = `
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+                <strong style="color:var(--primary);font-size:14px;"></strong>
+                <span class="m-pill"></span>
+              </div>
+              <div class="m-sub"></div>
+              <div class="m-detail-slot" style="display:none;margin-top:6px;padding-top:8px;border-top:1px solid var(--border);font-size:12.5px;line-height:1.45;"></div>
+            `;
+            card.querySelector("strong").textContent = `${m.brand_name} ${m.strength}`.trim();
+            card.querySelector(".m-pill").textContent = m.dosage_form || m.source || "BD";
+            card.querySelector(".m-sub").textContent = [m.generic_name, m.manufacturer, m.price_info].filter(Boolean).join(" · ");
+            const slot = card.querySelector(".m-detail-slot");
+            card.addEventListener("click", async () => {
+              if (slot.style.display === "block") {
+                slot.style.display = "none";
+                return;
+              }
+              slot.style.display = "block";
+              if (slot.dataset.loaded) return;
+              slot.textContent = "Loading uses & safety notes...";
+              try {
+                const vResp = await fetch(`/api/verify_medicine?q=${encodeURIComponent(m.brand_name)}&remote=1`);
+                const vData = await vResp.json();
+                const clin = (vData && vData.clinical) || {};
+                const gen = (vData && vData.generic) || {};
+                const parts = [];
+                if (gen.drug_class && gen.drug_class.length) parts.push(`Class: ${gen.drug_class.join(", ")}`);
+                if (clin.indications) parts.push(`Uses: ${clin.indications}`);
+                if (clin.warnings || clin.safety_note) parts.push(`Safety: ${[clin.safety_note, clin.warnings].filter(Boolean).join(" ")}`);
+                slot.textContent = parts.length ? parts.join(" · ") : `${m.brand_name} (${m.generic_name || "BD catalog"})`;
+                slot.dataset.loaded = "1";
+              } catch {
+                slot.textContent = "Could not load extra clinical details.";
+              }
+            });
+            qRes.appendChild(card);
+          });
+        } catch (err) {
+          qRes.innerHTML = `<div class="m-card"><span class="m-sub">Error: ${err.message}</span></div>`;
+        }
+      }
+
+      if (qBtn) qBtn.addEventListener("click", searchMobileMeds);
+      if (qInput) qInput.addEventListener("keydown", (e) => { if (e.key === "Enter") searchMobileMeds(); });
+    })();
+  </script>
+</body>
+</html>

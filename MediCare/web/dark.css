@@ -1,0 +1,470 @@
+/* MediCare Midnight Clinical Dark Theme
+ * Scoped strictly to html.theme-dark (/dark or toggled dark mode)
+ * Leaves the default light frontend untouched.
+ */
+
+html.theme-dark {
+  color-scheme: dark;
+  --bg: #0b1311;
+  --surface: #111d1a;
+  --surface-2: #172723;
+  --primary: #0f766e;
+  --primary-hover: #0d9488;
+  --accent: #2dd4bf;
+  --accent-hover: #5eead4;
+  --accent-soft: rgba(45, 212, 191, 0.14);
+  --text: #e4efeb;
+  --muted: #93aba3;
+  --border: #223630;
+  --border-strong: #2d473f;
+  --ok: #4ade80;
+  --ok-soft: rgba(34, 197, 94, 0.16);
+  --warn: #fbbf24;
+  --warn-soft: rgba(245, 158, 11, 0.16);
+  --bad: #f87171;
+  --bad-soft: rgba(239, 68, 68, 0.16);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.55);
+}
+
+html.theme-dark body {
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* Header & Navigation */
+html.theme-dark .site-header {
+  background: rgba(11, 19, 17, 0.88);
+  border-bottom-color: var(--border);
+}
+
+html.theme-dark .sidebar-toggle-btn,
+html.theme-dark .mobile-menu-btn {
+  background: var(--surface);
+  border-color: var(--border);
+  color: var(--accent-hover);
+}
+
+html.theme-dark .sidebar-toggle-btn:hover,
+html.theme-dark .mobile-menu-btn:hover {
+  background: var(--surface-2);
+  border-color: var(--border-strong);
+}
+
+html.theme-dark .theme-pull-btn {
+  background: transparent;
+  border: none;
+}
+
+html.theme-dark .lamp-cord-chain {
+  stroke: #b9c8c2;
+}
+
+html.theme-dark .lamp-cord-orb {
+  fill: #2c384b;
+  stroke: #5eead4;
+  filter: drop-shadow(0 0 10px rgba(45, 212, 191, 0.5));
+}
+
+html.theme-dark .lamp-cord-bead {
+  fill: #2dd4bf;
+  opacity: 0.85;
+}
+
+html.theme-dark .brand-link,
+html.theme-dark .header-crumb-title {
+  color: var(--text);
+}
+
+html.theme-dark .brand-logo {
+  background: var(--primary);
+  color: #ffffff;
+}
+
+html.theme-dark .nav-center {
+  background: var(--surface-2);
+  border-color: var(--border);
+}
+
+html.theme-dark .nav-link {
+  color: var(--muted);
+}
+
+html.theme-dark .nav-link.active {
+  background: var(--surface);
+  color: var(--accent-hover);
+  box-shadow: var(--shadow-sm);
+}
+
+html.theme-dark .workspace-sidebar {
+  background: var(--surface);
+  border-right-color: var(--border);
+}
+
+html.theme-dark .portal-nav-btn {
+  color: var(--muted);
+}
+
+html.theme-dark .portal-nav-btn:hover {
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+html.theme-dark .portal-nav-btn.active {
+  background: rgba(45, 212, 191, 0.14);
+  color: var(--accent-hover);
+}
+
+/* Headings & Typography where light styles used var(--primary) */
+html.theme-dark h1,
+html.theme-dark h2,
+html.theme-dark h3,
+html.theme-dark h4,
+html.theme-dark .hero-copy h1,
+html.theme-dark .hero-fact-num,
+html.theme-dark .section-heading h2,
+html.theme-dark .feature-copy h2,
+html.theme-dark .panel-header h2,
+html.theme-dark .tools-hero-panel h2,
+html.theme-dark .calc-card h3,
+html.theme-dark .calc-result-head strong,
+html.theme-dark .med-detail-header h3,
+html.theme-dark .vitals-stat-value,
+html.theme-dark .vitals-field-label,
+html.theme-dark .footer-col h4,
+html.theme-dark .hero-label,
+html.theme-dark .hero-word,
+html.theme-dark .auth-card h2,
+html.theme-dark .contact-card h2,
+html.theme-dark .why-card h3,
+html.theme-dark .audience-title,
+html.theme-dark .timeline-step h3,
+html.theme-dark .handwriting-sample,
+html.theme-dark .preview-pane-head,
+html.theme-dark .ocr-token-val,
+html.theme-dark .preview-med-title {
+  color: var(--text);
+}
+
+html.theme-dark .preview-rx-pane,
+html.theme-dark .preview-scan-strip,
+html.theme-dark .preview-med-card,
+html.theme-dark .floating-panel,
+html.theme-dark .floating-emergency {
+  background: var(--surface);
+  border-color: var(--border);
+  color: var(--text);
+}
+
+html.theme-dark .preview-vitals-box {
+  background: #123d35;
+  border-color: rgba(45, 212, 191, 0.25);
+  color: #ffffff;
+}
+
+html.theme-dark .eyebrow,
+html.theme-dark .med-detail-generic,
+html.theme-dark .lab-test-prep,
+html.theme-dark .verify-source-chip,
+html.theme-dark .dir-item-cta {
+  color: var(--accent-hover);
+}
+
+/* Hero & Landing Bands */
+html.theme-dark .hero-section {
+  background:
+    radial-gradient(900px 420px at 88% 12%, rgba(45, 212, 191, 0.09), transparent 65%),
+    radial-gradient(700px 360px at 12% 88%, rgba(15, 118, 110, 0.10), transparent 60%);
+}
+
+html.theme-dark .band-alt {
+  background: #0e1815;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+html.theme-dark .hero-frame,
+html.theme-dark .frame-card,
+html.theme-dark .feature-visual-card,
+html.theme-dark .panel,
+html.theme-dark .card,
+html.theme-dark .calc-card,
+html.theme-dark .auth-card,
+html.theme-dark .contact-card,
+html.theme-dark .why-card,
+html.theme-dark .med-detail-panel,
+html.theme-dark .med-detail-section,
+html.theme-dark .dir-item-row,
+html.theme-dark .vital-row,
+html.theme-dark .lab-test-card,
+html.theme-dark .firstaid-card,
+html.theme-dark .calc-result,
+html.theme-dark .vitals-stat-card,
+html.theme-dark .verify-card,
+html.theme-dark .verify-grid-item,
+html.theme-dark .verify-clinical,
+html.theme-dark .rx-section,
+html.theme-dark .rx-med-card,
+html.theme-dark .rx-med-uses,
+html.theme-dark .history-item,
+html.theme-dark .role-option {
+  background: var(--surface);
+  border-color: var(--border);
+  color: var(--text);
+}
+
+html.theme-dark .calc-card,
+html.theme-dark .firstaid-card,
+html.theme-dark .med-detail-panel,
+html.theme-dark .vitals-stat-card,
+html.theme-dark .rx-med-card {
+  background: #14221e;
+}
+
+html.theme-dark .frame-chrome,
+html.theme-dark .prediction-hero,
+html.theme-dark .tools-segment-bar,
+html.theme-dark .tab-group {
+  background: var(--surface-2);
+  border-color: var(--border);
+}
+
+html.theme-dark .tools-segment-btn,
+html.theme-dark .tab-btn,
+html.theme-dark .vitals-tab-btn,
+html.theme-dark .vitals-chip,
+html.theme-dark .med-quick-chip {
+  color: var(--muted);
+}
+
+html.theme-dark .vitals-tab-btn,
+html.theme-dark .vitals-chip,
+html.theme-dark .med-quick-chip {
+  background: var(--surface);
+  border-color: var(--border);
+  color: var(--text);
+}
+
+html.theme-dark .tools-segment-btn.active,
+html.theme-dark .tab-btn.active {
+  background: var(--surface);
+  color: var(--accent-hover);
+}
+
+html.theme-dark .vitals-tab-btn.active,
+html.theme-dark .vitals-chip.active,
+html.theme-dark .med-quick-chip.active,
+html.theme-dark .role-option.active {
+  background: var(--primary);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+/* Inputs, Selects & Autofill */
+html.theme-dark input[type="text"],
+html.theme-dark input[type="email"],
+html.theme-dark input[type="search"],
+html.theme-dark input[type="password"],
+html.theme-dark input[type="number"],
+html.theme-dark input[type="date"],
+html.theme-dark input[type="datetime-local"],
+html.theme-dark select,
+html.theme-dark textarea {
+  background: #0d1714;
+  border-color: var(--border);
+  color: var(--text);
+}
+
+html.theme-dark input:focus,
+html.theme-dark select:focus,
+html.theme-dark textarea:focus {
+  background: #111d1a;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+html.theme-dark input:-webkit-autofill,
+html.theme-dark input:-webkit-autofill:hover,
+html.theme-dark textarea:-webkit-autofill,
+html.theme-dark select:-webkit-autofill {
+  -webkit-text-fill-color: #e4efeb !important;
+  caret-color: #e4efeb;
+  box-shadow: 0 0 0 1000px #162622 inset !important;
+  -webkit-box-shadow: 0 0 0 1000px #162622 inset !important;
+}
+
+/* Scanner Dropzone, Crops & Drawing Paper */
+html.theme-dark .dropzone {
+  background: #0d1714;
+  border-color: var(--border-strong);
+}
+
+html.theme-dark .dropzone.dragover {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+
+html.theme-dark .crop-stage,
+html.theme-dark .sample-card,
+html.theme-dark .rx-raw-text {
+  background: #0d1714;
+  border-color: var(--border);
+  color: var(--text);
+}
+
+/* Keep handwriting canvas white paper so black ink strokes preserve OCR accuracy */
+html.theme-dark .canvas-wrapper,
+html.theme-dark .sample-card img,
+html.theme-dark .compare-img-wrap:not(.dark) {
+  background: #ffffff;
+  border-color: var(--border);
+}
+
+html.theme-dark .compare-img-wrap.dark {
+  background: #0b1311;
+  border-color: var(--border);
+}
+
+/* Clinical Cards, Alerts & Badges */
+html.theme-dark .warning-banner {
+  background: rgba(245, 158, 11, 0.14);
+  border-color: rgba(251, 191, 36, 0.3);
+  color: #fde68a;
+}
+
+html.theme-dark .error-banner {
+  background: rgba(239, 68, 68, 0.15);
+  border-color: rgba(248, 113, 113, 0.35);
+  color: #fecaca;
+}
+
+html.theme-dark .vitals-save-toast,
+html.theme-dark .pill-ok,
+html.theme-dark .badge-ok {
+  background: var(--ok-soft);
+  color: #86efac;
+  border-color: rgba(74, 222, 128, 0.28);
+}
+
+html.theme-dark .pill-warn,
+html.theme-dark .badge-warn {
+  background: var(--warn-soft);
+  color: #fde68a;
+  border-color: rgba(251, 191, 36, 0.3);
+}
+
+html.theme-dark .pill-bad,
+html.theme-dark .badge-bad,
+html.theme-dark .firstaid-redflag {
+  background: var(--bad-soft);
+  color: #fca5a5;
+  border-color: rgba(248, 113, 113, 0.32);
+}
+
+html.theme-dark .pill-neutral,
+html.theme-dark .badge-neutral,
+html.theme-dark .verify-link {
+  background: var(--surface-2);
+  color: var(--text);
+  border-color: var(--border);
+}
+
+html.theme-dark .verify-link:hover {
+  border-color: var(--accent);
+  color: var(--accent-hover);
+}
+
+html.theme-dark .vitals-chart-wrap {
+  background: var(--surface);
+  border-color: var(--border);
+}
+
+html.theme-dark .emergency-card-preview {
+  background: var(--surface);
+  border-color: rgba(248, 113, 113, 0.7);
+}
+
+html.theme-dark .ec-allergy-box {
+  background: rgba(245, 158, 11, 0.15);
+  border-color: rgba(251, 191, 36, 0.32);
+  color: #fde68a;
+}
+
+html.theme-dark .ec-blood-badge {
+  background: rgba(239, 68, 68, 0.16);
+  color: #fca5a5;
+  border-color: rgba(248, 113, 113, 0.35);
+}
+
+html.theme-dark .interactive-map-frame {
+  background: #14221e;
+  border-color: var(--border);
+}
+
+html.theme-dark .leaflet-tile-pane {
+  filter: brightness(0.86) contrast(1.06);
+}
+
+html.theme-dark .leaflet-popup-content-wrapper,
+html.theme-dark .leaflet-popup-tip {
+  background: var(--surface);
+  color: var(--text);
+}
+
+html.theme-dark .leaflet-popup-content a {
+  color: var(--accent-hover);
+}
+
+html.theme-dark .dir-item-row.selected {
+  background: rgba(45, 212, 191, 0.12);
+  border-color: var(--accent);
+}
+
+html.theme-dark .site-footer {
+  background: var(--surface);
+  border-top-color: var(--border);
+}
+
+html.theme-dark .mobile-drawer,
+html.theme-dark .mobile-tools-sheet {
+  background: var(--surface);
+  border-color: var(--border);
+}
+
+html.theme-dark .mobile-drawer-link,
+html.theme-dark .mobile-tool-card {
+  background: var(--bg);
+  border-color: var(--border);
+  color: var(--text);
+}
+
+html.theme-dark .mobile-drawer-primary {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #ffffff;
+}
+
+@media (max-width: 780px) {
+  html.theme-dark .mobile-bottom-bar {
+    background: rgba(17, 29, 26, 0.94);
+    border-top-color: var(--border);
+  }
+  html.theme-dark .mobile-bottom-btn {
+    color: var(--muted);
+  }
+  html.theme-dark .mobile-bottom-btn.active {
+    color: var(--accent-hover);
+  }
+}
+
+html.theme-dark .btn-secondary {
+  background: var(--surface-2);
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+
+html.theme-dark .btn-secondary:hover {
+  border-color: var(--accent);
+  color: var(--accent-hover);
+}

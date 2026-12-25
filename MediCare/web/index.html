@@ -1,0 +1,1640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#f7f8f5" />
+  <title>MediCare · Healthcare, made clearer. Every step of the way.</title>
+  <script>
+    (function () {
+      var p = window.location.pathname;
+      var q = new URLSearchParams(window.location.search).get("theme");
+      if (p === "/dark" || p === "/dark.html" || q === "dark") {
+        document.documentElement.classList.add("theme-dark");
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute("content", "#0b1311");
+      }
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <link rel="stylesheet" href="/static/styles.css" />
+  <link rel="stylesheet" href="/static/dark.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Navigation Bar -->
+    <header class="site-header">
+      <div class="nav-inner">
+        <div class="nav-left-cluster">
+          <button type="button" class="sidebar-toggle-btn" id="sidebarToggleBtn" aria-label="Toggle tools sidebar" aria-expanded="true" aria-controls="workspaceSidebar" title="Collapse / expand sidebar">
+            <svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
+          </button>
+          <a href="#home" class="brand-link" data-nav-page="home" aria-label="MediCare Home">
+            <span class="brand-logo" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 5v14M5 12h14"/>
+                <rect x="3" y="3" width="18" height="18" rx="5" stroke-width="1.8"/>
+              </svg>
+            </span>
+            <span>MediCare</span>
+          </a>
+          <span class="header-crumb-sep" aria-hidden="true">/</span>
+          <span class="header-crumb-title" id="headerPageCrumb">Home</span>
+        </div>
+
+        <nav class="nav-center" aria-label="Main pages">
+          <button type="button" class="nav-link active" data-nav-page="home">Home</button>
+          <button type="button" class="nav-link" data-nav-page="features">Features</button>
+          <button type="button" class="nav-link" data-nav-page="about">About</button>
+          <button type="button" class="nav-link" data-nav-page="contact">Contact</button>
+        </nav>
+
+        <div class="header-right-cluster">
+          <button type="button" class="theme-pull-btn" id="themeToggleBtn" aria-label="Pull chain to switch to Dark Mode" aria-pressed="false" title="Pull chain to switch Light / Dark mode">
+            <svg class="lamp-cord-svg" viewBox="0 0 26 42" fill="none" aria-hidden="true">
+              <g class="lamp-cord-group">
+                <line class="lamp-cord-chain" x1="13" y1="0" x2="13" y2="23" stroke-width="2.1" stroke-dasharray="2.6 2.6" />
+                <circle class="lamp-cord-orb" cx="13" cy="29" r="5.6" stroke-width="1.9" />
+                <circle class="lamp-cord-bead" cx="13" cy="38" r="2.2" />
+              </g>
+            </svg>
+          </button>
+          <div class="nav-right">
+            <div id="authGuestActions" class="nav-right">
+              <button type="button" class="btn-ghost btn-sm" data-nav-page="login">Login</button>
+              <button type="button" class="btn-primary btn-sm" data-nav-page="register">Get Started</button>
+            </div>
+            <div id="authUserActions" class="nav-right hidden">
+              <span class="nav-user-pill" id="navUserLabel">Patient</span>
+              <button type="button" class="btn-secondary btn-sm" id="navLogoutBtn">Log out</button>
+            </div>
+          </div>
+
+          <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu" aria-expanded="false">
+            <svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Workspace Layout: Left Grouped Clinical Sidebar + Main Content -->
+    <div class="workspace-shell" id="workspaceShell">
+      <aside class="workspace-sidebar" id="workspaceSidebar" aria-label="Clinical workspace">
+        <nav class="portal-nav" aria-label="Clinical tools">
+          <div class="sidebar-group">
+            <div class="sidebar-group-label">Scan &amp; Lookup</div>
+            <button type="button" class="portal-nav-btn" data-page="scanner" title="Prescription Scanner">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/></svg>
+              <span class="portal-nav-label">Prescription Scanner</span>
+            </button>
+            <button type="button" class="portal-nav-btn" data-page="medicines" title="Medicine Explorer">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/></svg>
+              <span class="portal-nav-label">Medicine Explorer</span>
+            </button>
+          </div>
+
+          <div class="sidebar-group">
+            <div class="sidebar-group-label">My Health</div>
+            <button type="button" class="portal-nav-btn" data-page="vitals" title="Health Tracker">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/></svg>
+              <span class="portal-nav-label">Health Tracker</span>
+            </button>
+            <button type="button" class="portal-nav-btn" data-page="vault" title="Health Records">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M12 18v-6"/><path d="M9 15h6"/></svg>
+              <span class="portal-nav-label">Health Records</span>
+            </button>
+            <button type="button" class="portal-nav-btn" data-page="healthcare" title="Find Healthcare">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+              <span class="portal-nav-label">Find Healthcare</span>
+            </button>
+            <button type="button" class="portal-nav-btn" data-page="tools" title="Health Tools">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16" y1="14" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></svg>
+              <span class="portal-nav-label">Health Tools</span>
+            </button>
+          </div>
+        </nav>
+      </aside>
+
+      <div class="workspace-main-col">
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-drawer hidden" id="mobileDrawer" aria-label="Mobile menu">
+      <div class="mobile-drawer-section">
+        <span class="mobile-drawer-label">Pages</span>
+        <div class="mobile-drawer-grid">
+          <button type="button" class="mobile-drawer-link" data-nav-page="home">Home</button>
+          <button type="button" class="mobile-drawer-link" data-nav-page="features">Features</button>
+          <button type="button" class="mobile-drawer-link" data-nav-page="about">About</button>
+          <button type="button" class="mobile-drawer-link" data-nav-page="contact">Contact</button>
+        </div>
+      </div>
+      <div class="mobile-drawer-section" id="mobileAuthSection">
+        <span class="mobile-drawer-label">Account</span>
+        <div class="mobile-drawer-grid">
+          <button type="button" class="mobile-drawer-link" data-nav-page="login">Login</button>
+          <button type="button" class="mobile-drawer-link mobile-drawer-primary" data-nav-page="register">Get Started</button>
+        </div>
+      </div>
+    </div>
+
+    <main class="main-content">
+      <!-- ==================== PAGE 1: HOME ==================== -->
+      <div class="page-view" id="page-home">
+        <!-- Hero Section -->
+        <section class="hero-section">
+          <div class="container hero-grid">
+            <div class="hero-copy">
+              <h1>Healthcare, made clearer. Every step of the way.</h1>
+              <p class="hero-lead">
+                From understanding prescriptions to managing your health records, everything you need is in one connected healthcare space.
+              </p>
+              <div class="hero-actions">
+                <button type="button" class="btn-primary btn-lg" data-nav-page="scanner">
+                  <span>Explore MediCare</span>
+                  <svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                </button>
+                <button type="button" class="btn-secondary btn-lg" data-scroll-target="home-features">
+                  Discover Features
+                </button>
+              </div>
+              <div class="hero-facts">
+                <div>
+                  <span class="hero-fact-num">53,107</span>
+                  <span class="hero-fact-label">DGDA &amp; MedEx medicine entries</span>
+                </div>
+                <div>
+                  <span class="hero-fact-num">5-Model</span>
+                  <span class="hero-fact-label">Handwriting OCR ensemble</span>
+                </div>
+                <div>
+                  <span class="hero-fact-num">NIH + FDA</span>
+                  <span class="hero-fact-label">Clinical generic cross-checks</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: Realistic Product Interface Composition -->
+            <div class="hero-stage" aria-label="MediCare workspace preview">
+              <div class="hero-frame">
+                <div class="frame-chrome">
+                  <div class="chrome-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                  <span>MediCare · Clinical Workspace</span>
+                  <span class="pill pill-ok">Connected</span>
+                </div>
+                <div class="frame-body">
+                  <div class="preview-rx-pane">
+                    <div class="preview-pane-head">
+                      <span>Prescription Scan</span>
+                      <span class="pill pill-accent">CTC Beam 25</span>
+                    </div>
+                    <div class="preview-scan-strip">
+                      <div class="handwriting-sample">Tab. Seclo 20mg</div>
+                      <div class="ocr-token-row">
+                        <span>Extracted brand</span>
+                        <span class="ocr-token-val">Seclo 20</span>
+                      </div>
+                      <div class="ocr-token-row">
+                        <span>Uncertain token</span>
+                        <span class="ocr-uncertain">1+0+1 · review</span>
+                      </div>
+                    </div>
+                    <div class="preview-med-card">
+                      <div class="preview-med-title">Seclo 20 Capsule</div>
+                      <div class="preview-med-generic">Omeprazole · 20 mg</div>
+                      <div class="preview-med-rows">
+                        <div class="preview-mini-stat"><span>Manufacturer</span>Square Pharma</div>
+                        <div class="preview-mini-stat"><span>Unit Price</span>৳ 6.00 / cap</div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="preview-health-pane">
+                    <div class="preview-vitals-box">
+                      <span class="muted-light">Blood Pressure · Morning</span>
+                      <div class="preview-bp-readout">118 / 76 <small style="font-size:12px;font-weight:500;">mmHg</small></div>
+                      <svg class="sparkline-svg" viewBox="0 0 200 44" fill="none" aria-hidden="true">
+                        <path d="M4 32 L38 26 L72 28 L106 18 L140 20 L174 14 L196 15" stroke="#5eead4" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <circle cx="196" cy="15" r="3.5" fill="#ffffff"/>
+                      </svg>
+                    </div>
+                    <div class="floating-panel">
+                      <div>
+                        <strong style="font-size:13px;display:block;color:var(--primary);">Nearby Pharmacy</strong>
+                        <span class="muted" style="font-size:12px;">0.4 km · OpenStreetMap</span>
+                      </div>
+                      <span class="badge badge-ok">Open</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="floating-emergency">
+                <span class="blood-chip">O+</span>
+                <div>
+                  <strong style="font-size:13px;display:block;color:var(--primary);">Emergency Health Card</strong>
+                  <span class="muted" style="font-size:12px;">Allergies: Penicillin · ICE contact ready</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Features Editorial Section -->
+        <section class="section-band" id="home-features">
+          <div class="container">
+            <div class="section-intro">
+              <h2>Everything your health needs. In one place.</h2>
+              <p>Thoughtfully designed tools to make healthcare easier to understand and manage.</p>
+            </div>
+
+            <div class="editorial-features">
+              <!-- 1. Prescription Scanner (Split Left Copy / Right Live OCR Preview) -->
+              <article class="feature-split">
+                <div class="feature-copy">
+                  <div class="feature-index">01 · PRESCRIPTION SCANNER</div>
+                  <h3>Read handwritten prescriptions with clarity.</h3>
+                  <p>Upload a full page or crop a single medicine word. Our 5-model OCR ensemble and Gemini Vision pipeline extract medicine names and flag uncertain characters for review.</p>
+                  <ul class="feature-list">
+                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>Upload, paste, draw, or crop individual medicine lines</li>
+                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>Extract handwritten medicine names &amp; dosage text</li>
+                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>Review ranked N-best OCR hypotheses &amp; confidence</li>
+                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>Highlight uncertain text before verification</li>
+                  </ul>
+                  <button type="button" class="btn-primary" data-nav-page="scanner">Open Prescription Scanner</button>
+                </div>
+                <div class="feature-visual">
+                  <div class="preview-scan-strip" style="margin-bottom:10px;">
+                    <div class="preview-pane-head">
+                      <span>Handwriting Input · P0004.jpg</span>
+                      <span class="pill pill-ok">Exact Verified</span>
+                    </div>
+                    <div class="handwriting-sample">Napa Extend 665mg</div>
+                    <div class="ocr-token-row">
+                      <span>#1 Beam Hypothesis</span>
+                      <span class="ocr-token-val">Napa · 98.4%</span>
+                    </div>
+                    <div class="ocr-token-row">
+                      <span>Uncertain suffix check</span>
+                      <span class="ocr-uncertain">Extend · flagged for confirm</span>
+                    </div>
+                  </div>
+                  <div class="stages-grid">
+                    <div class="stage-item"><span class="stage-name">Open-Vocab CharLM</span><strong class="stage-val">Napa</strong></div>
+                    <div class="stage-item"><span class="stage-name">Catalog Match</span><strong class="stage-val">Paracetamol</strong></div>
+                  </div>
+                </div>
+              </article>
+
+              <!-- 2. Medicine Explorer (Wide Horizontal Catalog Layout) -->
+              <article class="feature-wide-catalog">
+                <div class="feature-copy">
+                  <div class="feature-index">02 · MEDICINE EXPLORER</div>
+                  <h3>Search local brands, generics, and pricing.</h3>
+                  <p>Explore 53,107 Bangladesh medicine records alongside NIH RxNorm and openFDA clinical references.</p>
+                  <ul class="feature-list">
+                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>Search medicines by brand or generic name</li>
+                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>View dosage forms, strengths &amp; manufacturers</li>
+                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>Inspect unit and strip pricing in BDT</li>
+                  </ul>
+                  <button type="button" class="btn-secondary" data-nav-page="medicines">Search Medicine Catalog</button>
+                </div>
+                <div class="catalog-table-preview">
+                  <div class="catalog-row header">
+                    <span>Brand &amp; Form</span><span>Generic</span><span>Strength</span><span>Price</span>
+                  </div>
+                  <div class="catalog-row">
+                    <span><strong>Napa</strong> · Tablet</span><span class="muted">Paracetamol</span><span>500 mg</span><span style="font-family:var(--mono);">৳ 1.20</span>
+                  </div>
+                  <div class="catalog-row">
+                    <span><strong>Seclo</strong> · Capsule</span><span class="muted">Omeprazole</span><span>20 mg</span><span style="font-family:var(--mono);">৳ 6.00</span>
+                  </div>
+                  <div class="catalog-row">
+                    <span><strong>Monas</strong> · Tablet</span><span class="muted">Montelukast</span><span>10 mg</span><span style="font-family:var(--mono);">৳ 17.50</span>
+                  </div>
+                  <div class="catalog-row">
+                    <span><strong>Sergel</strong> · Capsule</span><span class="muted">Esomeprazole</span><span>20 mg</span><span style="font-family:var(--mono);">৳ 7.00</span>
+                  </div>
+                </div>
+              </article>
+
+              <!-- 3 & 4. Asymmetric Pair: Health Tracker (Dark Forest) + Health Records (Porcelain Vault) -->
+              <div class="feature-pair-asymmetric">
+                <article class="feature-panel-dark">
+                  <div>
+                    <div class="feature-index" style="color:#5eead4;">03 · HEALTH TRACKER</div>
+                    <h3>Follow your vitals over time.</h3>
+                    <p>Log blood pressure, blood glucose, body temperature, and weight with automatic clinical range badges and trend charts.</p>
+                    <div class="tracker-metrics-strip">
+                      <div class="tracker-stat-box"><span>Blood Pressure</span><strong>118/76</strong></div>
+                      <div class="tracker-stat-box"><span>Fasting Sugar</span><strong>96 mg/dL</strong></div>
+                      <div class="tracker-stat-box"><span>Temperature</span><strong>98.4 °F</strong></div>
+                    </div>
+                  </div>
+                  <div>
+                    <button type="button" class="btn-teal" data-nav-page="vitals">Open Health Tracker</button>
+                  </div>
+                </article>
+
+                <article class="feature-panel-vault">
+                  <div>
+                    <div class="feature-index">04 · HEALTH RECORDS</div>
+                    <h3>Your vault &amp; emergency card.</h3>
+                    <p>Store prescriptions, lab reports, vaccinations, and discharge summaries alongside a printable emergency health card.</p>
+                    <div class="ec-allergy-box" style="margin-bottom:12px;">
+                      <strong>Emergency Card:</strong> Blood Group, Allergies, Medications &amp; ICE Contact
+                    </div>
+                  </div>
+                  <div>
+                    <button type="button" class="btn-primary" data-nav-page="vault">Open Health Records</button>
+                  </div>
+                </article>
+              </div>
+
+              <!-- 5. Find Healthcare (Map Visual Left / Copy Right) -->
+              <article class="feature-split reversed">
+                <div class="feature-copy">
+                  <div class="feature-index">05 · FIND HEALTHCARE</div>
+                  <h3>Locate nearby care and emergency help.</h3>
+                  <p>Find nearby hospitals, pharmacies, clinics, and diagnostic labs on an interactive map, plus direct Bangladesh 999 and 16263 helplines.</p>
+                  <ul class="feature-list">
+                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>Find nearby hospitals, clinics &amp; pharmacies</li>
+                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>Use GPS location or 8 Bangladesh city presets</li>
+                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>Interactive map markers &amp; turn-by-turn links</li>
+                  </ul>
+                  <button type="button" class="btn-primary" data-nav-page="healthcare">Find Nearby Healthcare</button>
+                </div>
+                <div class="map-preview-box" aria-hidden="true">
+                  <div class="map-pin" style="top:24%;left:14%;"><span class="map-pin-dot"></span>Dhaka Medical · 1.2 km</div>
+                  <div class="map-pin" style="top:54%;left:42%;"><span class="map-pin-dot" style="background:var(--primary);"></span>Lazz Pharma · 0.4 km</div>
+                  <div class="map-pin" style="top:72%;left:18%;"><span class="map-pin-dot"></span>Diagnostic Lab · 0.9 km</div>
+                  <div class="map-pin" style="top:22%;left:58%;"><span class="map-pin-dot" style="background:var(--bad);"></span>Emergency 999</div>
+                </div>
+              </article>
+
+              <!-- 6. Health Tools (Mint Bento Layout) -->
+              <article class="tools-showcase-band">
+                <div class="feature-copy">
+                  <div class="feature-index">06 · HEALTH TOOLS</div>
+                  <h3>Clinical calculators, first-aid, and lab prep.</h3>
+                  <p>Everyday medical reference tools computed cleanly in your browser—no clutter, no guesswork.</p>
+                  <button type="button" class="btn-primary" data-nav-page="tools">Open Health Tools</button>
+                </div>
+                <div class="tools-mini-grid">
+                  <div class="tools-mini-tile"><strong>BMI Calculator</strong><span>WHO &amp; South Asian cutoffs</span></div>
+                  <div class="tools-mini-tile"><strong>HbA1c ↔ Glucose</strong><span>3-month ADAG conversion</span></div>
+                  <div class="tools-mini-tile"><strong>Pregnancy Due Date</strong><span>Naegele’s rule &amp; trimester</span></div>
+                  <div class="tools-mini-tile"><strong>First-Aid &amp; Lab Prep</strong><span>Do/Do-Not steps &amp; fasting rules</span></div>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- How MediCare Works -->
+        <section class="section-band mint-band">
+          <div class="container">
+            <div class="section-intro">
+              <h2>How MediCare works</h2>
+              <p>Four structured steps from paper prescription to organized personal care.</p>
+            </div>
+            <div class="timeline-grid">
+              <div class="timeline-step">
+                <div class="step-num">01 — UPLOAD</div>
+                <h3>Upload</h3>
+                <p>Upload your prescription photo, crop a handwritten word, or add a medical document.</p>
+              </div>
+              <div class="timeline-step">
+                <div class="step-num">02 — UNDERSTAND</div>
+                <h3>Understand</h3>
+                <p>Our OCR ensemble and structured reader extract medicine names, strengths, and advice.</p>
+              </div>
+              <div class="timeline-step">
+                <div class="step-num">03 — VERIFY</div>
+                <h3>Verify</h3>
+                <p>Review medicine details against DGDA/MedEx and NIH/FDA catalogs before acting.</p>
+              </div>
+              <div class="timeline-step">
+                <div class="step-num">04 — MANAGE</div>
+                <h3>Manage</h3>
+                <p>Save prescriptions to your Health Vault and track vitals continuously over time.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Who Is MediCare For? -->
+        <section class="section-band">
+          <div class="container">
+            <div class="section-intro">
+              <h2>Built for every side of care</h2>
+              <p>Designed around how patients, clinicians, and pharmacies actually read and share health information.</p>
+            </div>
+            <div class="audience-stack">
+              <article class="audience-panel audience-patients">
+                <div>
+                  <span class="audience-tag">FOR PATIENTS</span>
+                  <h3>Patients</h3>
+                  <p>Manage personal health, understand handwritten prescriptions, track daily vitals, and carry an emergency medical card.</p>
+                </div>
+                <div class="audience-preview">
+                  Personal Health Vault · Vitals Trend · Emergency Card
+                </div>
+              </article>
+              <article class="audience-panel audience-doctors">
+                <div>
+                  <span class="audience-tag">FOR DOCTORS</span>
+                  <h3>Doctors</h3>
+                  <p>Review digitized prescriptions, inspect patient-shared vitals trends, and verify generic formulations quickly.</p>
+                </div>
+                <div class="audience-preview">
+                  Vitals CSV &amp; Print Logs · Shared Prescription History
+                </div>
+              </article>
+              <article class="audience-panel audience-pharmacies">
+                <div>
+                  <span class="audience-tag">FOR PHARMACIES</span>
+                  <h3>Pharmacies</h3>
+                  <p>Explore 53,107+ medicine catalogue details, confirm uncertain handwritten brand names, and check unit pricing.</p>
+                </div>
+                <div class="audience-preview">
+                  Brand-to-Generic Resolution · Dosage Form &amp; Pricing
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- Why MediCare? -->
+        <section class="section-band forest-band">
+          <div class="container why-grid">
+            <div class="section-intro" style="margin-bottom:0;">
+              <h2>Why MediCare?</h2>
+              <p>A calm, reliable healthcare platform built around clarity rather than clutter.</p>
+              <div style="margin-top:24px;">
+                <button type="button" class="btn-teal btn-lg" data-nav-page="register">Create Your Health Space</button>
+              </div>
+            </div>
+            <div class="why-list">
+              <div class="why-row">
+                <svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="#5eead4" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                <div><strong>Connected healthcare tools</strong><span>Scanner, medicine catalog, vitals, records, and nearby care in one unified workspace.</span></div>
+              </div>
+              <div class="why-row">
+                <svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="#5eead4" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                <div><strong>Organized health information</strong><span>Structured records, searchable history, and printable summaries ready for clinic visits.</span></div>
+              </div>
+              <div class="why-row">
+                <svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="#5eead4" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                <div><strong>Accessible medicine information</strong><span>Clear generics, strengths, manufacturers, and clinical warnings in plain language.</span></div>
+              </div>
+              <div class="why-row">
+                <svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="#5eead4" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                <div><strong>Simple and intuitive experience</strong><span>High-contrast typography and zero cluttered dashboards across desktop and mobile.</span></div>
+              </div>
+              <div class="why-row">
+                <svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="#5eead4" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                <div><strong>Privacy-conscious record management</strong><span>Local SQLite persistence scoped to your account or profile with transparent controls.</span></div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ==================== PAGE 2: FEATURES ==================== -->
+      <div class="page-view hidden" id="page-features">
+        <section class="page-section container">
+          <div class="page-header-block">
+            <h1>Platform Features</h1>
+            <p>Every tool in MediCare connects directly to our local OCR engine, Bangladesh medicine catalog, and clinical databases.</p>
+          </div>
+          <div class="editorial-features">
+            <article class="feature-split">
+              <div class="feature-copy">
+                <div class="feature-index">PRESCRIPTION SCANNER</div>
+                <h3>5-Model OCR &amp; Full Prescription Vision</h3>
+                <p>Supports cropped medicine word recognition locally on CPU as well as full-page transcription with Gemini Vision when an API key is configured.</p>
+                <button type="button" class="btn-primary" data-nav-page="scanner">Launch Scanner</button>
+              </div>
+              <div class="feature-visual">
+                <p class="muted" style="margin:0;">Includes interactive bounding-box crop, drawing canvas, Test_Set samples, N-best CTC beam fusion, and ground-truth CER checking.</p>
+              </div>
+            </article>
+            <article class="feature-split reversed">
+              <div class="feature-copy">
+                <div class="feature-index">MEDICINE EXPLORER &amp; FIND HEALTHCARE</div>
+                <h3>Catalog Lookup &amp; Interactive Care Map</h3>
+                <p>Search 53,107 Bangladesh medicine products and locate nearby hospitals, pharmacies, clinics, and diagnostic labs using OpenStreetMap.</p>
+                <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                  <button type="button" class="btn-primary" data-nav-page="medicines">Medicine Explorer</button>
+                  <button type="button" class="btn-secondary" data-nav-page="healthcare">Find Healthcare</button>
+                </div>
+              </div>
+              <div class="feature-visual">
+                <p class="muted" style="margin:0;">Includes 999 / 16263 emergency hotlines, 8 Bangladesh city presets, GPS geolocation, and interactive map pins.</p>
+              </div>
+            </article>
+            <article class="feature-split">
+              <div class="feature-copy">
+                <div class="feature-index">TRACKER, VAULT &amp; TOOLS</div>
+                <h3>Continuous Personal Health Management</h3>
+                <p>Log vitals with clinical range context, maintain an Emergency Card and document vault, and run clinical calculators or first-aid checklists.</p>
+                <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                  <button type="button" class="btn-primary" data-nav-page="vitals">Health Tracker</button>
+                  <button type="button" class="btn-secondary" data-nav-page="vault">Health Records</button>
+                  <button type="button" class="btn-secondary" data-nav-page="tools">Health Tools</button>
+                </div>
+              </div>
+              <div class="feature-visual">
+                <p class="muted" style="margin:0;">Export vitals to CSV, print emergency cards cleanly, and save prescriptions straight from the scanner into your vault.</p>
+              </div>
+            </article>
+          </div>
+        </section>
+      </div>
+
+      <!-- ==================== PAGE 3: ABOUT ==================== -->
+      <div class="page-view hidden" id="page-about">
+        <section class="page-section container">
+          <div class="page-header-block">
+            <h1>About MediCare</h1>
+            <p>MediCare brings together handwritten prescription recognition, verified pharmaceutical data, and everyday patient tools into one calm, dependable interface.</p>
+          </div>
+          <div class="vault-top-grid">
+            <div class="panel">
+              <h3 style="margin-top:0;color:var(--primary);">Built on Verifiable Clinical Sources</h3>
+              <p class="muted">Our medicine verification pipeline combines the local Bangladesh DGDA + MedEx catalog (53,107 products) with live official references from NIH RxNorm, openFDA Drug Labels, and NIH PubChem.</p>
+            </div>
+            <div class="panel">
+              <h3 style="margin-top:0;color:var(--primary);">Human-in-the-Loop Safety</h3>
+              <p class="muted">Handwriting recognition highlights uncertain tokens and surfaces multiple ranked candidates rather than hiding ambiguity. MediCare is an informational assistant—licensed doctors and pharmacists always remain the final authority.</p>
+            </div>
+            <div class="panel">
+              <h3 style="margin-top:0;color:var(--primary);">Local-First Privacy</h3>
+              <p class="muted">Your vitals logs, emergency health card, and medical vault records are stored in your local SQLite database scoped to your profile or signed-in account. No API keys are ever hardcoded in frontend code.</p>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ==================== PAGE 4: CONTACT ==================== -->
+      <div class="page-view hidden" id="page-contact">
+        <section class="page-section container">
+          <div class="page-header-block">
+            <h1>Contact MediCare</h1>
+            <p>Questions about clinical integration, pharmacy catalogs, or feedback on prescription recognition? Reach our team below.</p>
+          </div>
+          <div class="contact-grid">
+            <div class="panel">
+              <h3 style="margin-top:0;color:var(--primary);">Support &amp; Emergency Note</h3>
+              <p class="muted">For medical emergencies in Bangladesh, do not use a contact form—call <strong>999</strong> (National Emergency) or <strong>16263</strong> (Shastho Batayon) immediately.</p>
+              <div class="calc-card" style="margin-top:16px;">
+                <strong>MediCare Platform Desk</strong>
+                <span class="muted">support@medicare-health.example</span>
+                <span class="muted">Dhaka, Bangladesh · Clinical &amp; Technical Support</span>
+              </div>
+            </div>
+            <div class="panel">
+              <form id="contactForm" class="auth-form" style="margin-top:0;" novalidate>
+                <div class="field-group">
+                  <label for="contactName">Your Name</label>
+                  <input type="text" id="contactName" required placeholder="Dr. / Patient full name" />
+                </div>
+                <div class="field-group">
+                  <label for="contactEmail">Email Address</label>
+                  <input type="email" id="contactEmail" required placeholder="name@example.com" />
+                </div>
+                <div class="field-group">
+                  <label for="contactTopic">Topic</label>
+                  <select id="contactTopic">
+                    <option value="general">General Inquiry</option>
+                    <option value="clinic">Doctor / Clinic Integration</option>
+                    <option value="pharmacy">Pharmacy Catalog Support</option>
+                    <option value="feedback">OCR / Verification Feedback</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label for="contactMessage">Message</label>
+                  <textarea id="contactMessage" rows="4" required placeholder="How can we help? (minimum 10 characters)"></textarea>
+                </div>
+                <button type="submit" class="btn-primary" id="contactSubmitBtn">Send Message</button>
+                <div class="error-banner hidden" id="contactError"></div>
+                <div class="success-banner hidden" id="contactSuccess"></div>
+              </form>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ==================== PAGE 5: LOGIN ==================== -->
+      <div class="page-view hidden" id="page-login">
+        <section class="page-section container">
+          <div class="auth-shell">
+            <h1>Welcome back</h1>
+            <p class="subtitle">Sign in to sync your Health Vault, Emergency Card, and Vitals Tracker.</p>
+            <form id="loginForm" class="auth-form" novalidate>
+              <div class="field-group">
+                <label for="loginEmail">Email</label>
+                <input type="email" id="loginEmail" required autocomplete="email" placeholder="you@example.com" />
+              </div>
+              <div class="field-group">
+                <label for="loginPassword">Password</label>
+                <input type="password" id="loginPassword" required autocomplete="current-password" placeholder="Enter your password" />
+              </div>
+              <button type="submit" class="btn-primary btn-run" id="loginSubmitBtn">Sign In to MediCare</button>
+              <div class="error-banner hidden" id="loginError"></div>
+              <p class="muted" style="text-align:center;font-size:13.5px;margin:4px 0 0;">
+                New to MediCare? <button type="button" class="link-btn" data-nav-page="register">Create an account</button>
+              </p>
+            </form>
+          </div>
+        </section>
+      </div>
+
+      <!-- ==================== PAGE 6: REGISTRATION ==================== -->
+      <div class="page-view hidden" id="page-register">
+        <section class="page-section container">
+          <div class="auth-shell">
+            <h1>Create your MediCare account</h1>
+            <p class="subtitle">Choose your care role and start organizing prescriptions and health records.</p>
+            <form id="registerForm" class="auth-form" novalidate>
+              <div class="field-group">
+                <label>I am using MediCare as</label>
+                <div class="role-selector" id="registerRoleSelector">
+                  <button type="button" class="role-option active" data-role="patient">Patient</button>
+                  <button type="button" class="role-option" data-role="doctor">Doctor</button>
+                  <button type="button" class="role-option" data-role="pharmacy">Pharmacy</button>
+                </div>
+                <input type="hidden" id="registerRole" value="patient" />
+              </div>
+              <div class="field-group">
+                <label for="registerName">Full Name</label>
+                <input type="text" id="registerName" required autocomplete="name" placeholder="e.g. Ayesha Rahman" />
+              </div>
+              <div class="field-group">
+                <label for="registerEmail">Email Address</label>
+                <input type="email" id="registerEmail" required autocomplete="email" placeholder="you@example.com" />
+              </div>
+              <div class="field-group">
+                <label for="registerPassword">Password (min 6 characters)</label>
+                <input type="password" id="registerPassword" required autocomplete="new-password" placeholder="Create a secure password" />
+              </div>
+              <button type="submit" class="btn-primary btn-run" id="registerSubmitBtn">Create Account</button>
+              <div class="error-banner hidden" id="registerError"></div>
+              <p class="muted" style="text-align:center;font-size:13.5px;margin:4px 0 0;">
+                Already have an account? <button type="button" class="link-btn" data-nav-page="login">Sign in</button>
+              </p>
+            </form>
+          </div>
+        </section>
+      </div>
+
+      <!-- ==================== PAGE 7: PRESCRIPTION SCANNER ==================== -->
+      <div class="page-view hidden" id="page-scanner">
+        <section class="page-section container">
+          <div class="workspace">
+            <!-- Left Column: Input & Options -->
+            <section class="panel input-panel">
+              <div class="panel-header">
+                <h2>1. Upload or Draw</h2>
+                <div class="tab-bar" role="tablist">
+                  <button class="tab-btn active" data-tab="upload" role="tab" aria-selected="true">Upload / Paste</button>
+                  <button class="tab-btn" data-tab="draw" role="tab" aria-selected="false">Draw</button>
+                  <button class="tab-btn" data-tab="samples" role="tab" aria-selected="false">Samples</button>
+                </div>
+              </div>
+
+              <!-- Tab 1: Upload / Paste -->
+              <div class="tab-pane active" id="tab-upload">
+                <div class="dropzone" id="dropzone" tabindex="0">
+                  <input type="file" id="fileInput" accept="image/*" hidden />
+                  <input type="file" id="cameraCaptureInput" accept="image/*" capture="environment" hidden />
+                  <div class="dropzone-empty" id="dropzoneEmpty">
+                    <div class="drop-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M12 18v-6M9 15l3-3 3 3"/></svg>
+                    </div>
+                    <p class="drop-title">Drop a prescription photo or medicine crop</p>
+                    <p class="drop-hint">or paste (<kbd>Ctrl</kbd>+<kbd>V</kbd>) · choose an image or take a photo</p>
+                    <div class="dropzone-actions">
+                      <button type="button" class="btn-secondary btn-sm" id="browseBtn">Browse Files</button>
+                      <button type="button" class="btn-teal btn-sm" id="cameraBtn">
+                        <svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
+                        <span>Use Camera</span>
+                      </button>
+                    </div>
+                  </div>
+                  <div class="camera-stage hidden" id="cameraStage">
+                    <video id="cameraVideo" autoplay playsinline muted></video>
+                    <div class="camera-controls">
+                      <button type="button" class="btn-teal btn-sm" id="capturePhotoBtn">
+                        <svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg>
+                        <span>Capture Photo</span>
+                      </button>
+                      <button type="button" class="btn-secondary btn-sm" id="switchCameraBtn">Switch Camera</button>
+                      <button type="button" class="btn-ghost btn-sm" id="closeCameraBtn">Cancel</button>
+                    </div>
+                  </div>
+                  <div class="dropzone-preview hidden" id="dropzonePreview">
+                    <div class="crop-stage" id="cropStage">
+                      <img id="uploadPreviewImg" alt="Selected input preview" draggable="false" />
+                      <div class="crop-box hidden" id="cropBox"></div>
+                    </div>
+                    <div class="preview-meta">
+                      <span id="uploadFileName">image.png</span>
+                      <div class="preview-actions">
+                        <button type="button" class="btn-secondary btn-sm" id="cameraRetakeBtn">Camera</button>
+                        <button type="button" class="btn-secondary btn-sm hidden" id="resetCropBtn">Reset Crop</button>
+                        <button type="button" class="btn-ghost btn-sm" id="clearUploadBtn">Remove</button>
+                      </div>
+                    </div>
+                    <div class="crop-hint">Tip: Drag across the photo to isolate a single medicine name.</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Tab 2: Draw -->
+              <div class="tab-pane" id="tab-draw">
+                <div class="canvas-wrapper">
+                  <canvas id="drawCanvas" width="560" height="200"></canvas>
+                  <div class="canvas-guide" aria-hidden="true">Write medicine name here</div>
+                </div>
+                <div class="canvas-toolbar">
+                  <label class="inline-control">
+                    <span>Pen Size</span>
+                    <input type="range" id="penSize" min="3" max="16" value="7" />
+                    <span id="penSizeVal">7px</span>
+                  </label>
+                  <div class="canvas-actions">
+                    <button type="button" class="btn-secondary btn-sm" id="undoDrawBtn">Undo</button>
+                    <button type="button" class="btn-secondary btn-sm" id="clearDrawBtn">Clear</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Tab 3: Samples -->
+              <div class="tab-pane" id="tab-samples">
+                <div class="samples-toolbar">
+                  <input type="search" id="sampleSearch" placeholder="Search sample (e.g. Napa, P0004)..." />
+                  <button type="button" class="btn-secondary btn-sm" id="randomSampleBtn">Random</button>
+                </div>
+                <div class="samples-grid" id="samplesGrid">
+                  <div class="empty-note">Loading prescription samples...</div>
+                </div>
+              </div>
+
+              <!-- Mode Switcher & Clean Action -->
+              <div class="controls-card">
+                <div class="field-group">
+                  <label>What are you scanning?</label>
+                  <div class="mode-switch" role="radiogroup">
+                    <button type="button" class="mode-btn active" data-mode="full" id="modeFullBtn">
+                      Full Prescription Page
+                    </button>
+                    <button type="button" class="mode-btn" data-mode="word" id="modeWordBtn">
+                      Single Medicine
+                    </button>
+                  </div>
+                </div>
+
+                <button type="button" class="btn-primary btn-run" id="predictBtn">
+                  <span class="btn-label">Analyze Prescription</span>
+                  <span class="btn-shortcut">Ctrl+Enter</span>
+                </button>
+                <div class="error-banner hidden" id="errorBanner"></div>
+
+                <!-- Advanced / Optional Cloud Settings (collapsed by default) -->
+                <details class="scanner-advanced">
+                  <summary>Advanced scan settings &amp; optional cloud AI</summary>
+                  <div class="scanner-advanced-body">
+                    <div id="geminiControls" class="mode-section">
+                      <div class="field-group">
+                        <label for="geminiApiKey">
+                          Optional Gemini API Key <span class="muted" id="envKeyHint">(local 5-model OCR runs automatically without a key)</span>
+                        </label>
+                        <div class="gt-row">
+                          <input type="password" id="geminiApiKey" placeholder="Optional: paste Gemini API key for cloud vision" autocomplete="off" />
+                          <button type="button" class="btn-ghost btn-sm" id="toggleKeyVisBtn">Show</button>
+                        </div>
+                        <label class="inline-check">
+                          <input type="checkbox" id="rememberKeyToggle" />
+                          <span>Remember key in this browser</span>
+                        </label>
+                      </div>
+                    </div>
+
+                    <div id="wordControls" class="mode-section hidden">
+                      <div class="options-grid">
+                        <label class="toggle-row">
+                          <input type="checkbox" id="verifyMedicineToggle" checked />
+                          <span>
+                            <strong>Verify Against Medicine Catalogs</strong>
+                            <small>Checks DGDA+MedEx, NIH RxNorm &amp; openFDA</small>
+                          </span>
+                        </label>
+                        <label class="toggle-row">
+                          <input type="checkbox" id="autoGeminiWordSearchToggle" checked />
+                          <span>
+                            <strong>Explain Medicine Uses</strong>
+                            <small>Uses Gemini Google Search when API key is configured</small>
+                          </span>
+                        </label>
+                        <label class="toggle-row">
+                          <input type="checkbox" id="useLexiconToggle" />
+                          <span>
+                            <strong>Snap to Known Medicine Names</strong>
+                            <small>Matches close handwriting to local catalog names</small>
+                          </span>
+                        </label>
+                        <div class="slider-row" id="lexiconScoreRow">
+                          <label for="minLexiconScore">Match Threshold: <strong id="minLexiconScoreVal">89</strong>%</label>
+                          <input type="range" id="minLexiconScore" min="60" max="100" step="1" value="89" />
+                        </div>
+                        <div class="slider-row">
+                          <label for="beamWidthSelect">Search Depth</label>
+                          <select id="beamWidthSelect">
+                            <option value="10">Fast</option>
+                            <option value="25" selected>Balanced (Default)</option>
+                            <option value="40">Thorough</option>
+                          </select>
+                        </div>
+                      </div>
+                      <div class="field-group">
+                        <label for="groundTruthInput">Expected Word <span class="muted">(optional accuracy check)</span></label>
+                        <div class="gt-row">
+                          <input type="text" id="groundTruthInput" placeholder="e.g. Losita, Napa..." autocomplete="off" />
+                          <button type="button" class="btn-ghost btn-sm" id="clearGtBtn">Clear</button>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="slider-row">
+                      <label for="geminiModelSelect">Full-Page Model</label>
+                      <select id="geminiModelSelect">
+                        <option value="gemini-3.5-flash" selected>gemini-3.5-flash (Recommended)</option>
+                        <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite (Fastest)</option>
+                        <option value="gemini-flash-latest">gemini-flash-latest</option>
+                        <option value="gemini-3.8-flash">gemini-3.8-flash</option>
+                        <option value="gemini-pro-latest">gemini-pro-latest</option>
+                      </select>
+                    </div>
+                    <label class="toggle-row">
+                      <input type="checkbox" id="autoGoogleSearchToggle" />
+                      <span>
+                        <strong>Extra Google Search Pass</strong>
+                        <small>Fetch additional Google reference links on full-page scans</small>
+                      </span>
+                    </label>
+                    <label class="toggle-row">
+                      <input type="checkbox" id="autoPredictToggle" checked />
+                      <span>
+                        <strong>Auto-Scan on Upload or Draw</strong>
+                        <small>Updates results automatically when you provide an image</small>
+                      </span>
+                    </label>
+                  </div>
+                </details>
+              </div>
+            </section>
+
+            <!-- Right Column: Clean Patient-Facing Output -->
+            <section class="panel output-panel">
+              <div class="panel-header">
+                <h2>2. Medicine &amp; Prescription Result</h2>
+                <span class="muted" id="timingLabel">Ready</span>
+              </div>
+
+              <div class="empty-result" id="emptyResult">
+                <div class="empty-result-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M11 8v6M8 11h6"/></svg>
+                </div>
+                <h3>Waiting for prescription</h3>
+                <p>Upload a photo, draw a medicine name, or pick a sample — you will see the recognized medicine, generic name, strength, price, and safety notes here.</p>
+                <div class="vitals-quick-chips" style="justify-content:center;margin-top:8px;">
+                  <span class="pill pill-neutral">Full Prescription OCR</span>
+                  <span class="pill pill-neutral">Handwriting AI</span>
+                  <span class="pill pill-neutral">53,107 BD Medicines</span>
+                </div>
+              </div>
+
+              <!-- Full Prescription Output (Transcription + Medicines & Uses upfront!) -->
+              <div class="result-content hidden" id="fullRxResult">
+                <div class="warning-banner hidden" id="rxUnclearBanner"></div>
+
+                <div class="prediction-hero">
+                  <div class="hero-top">
+                    <span class="hero-label">What Is Written in the Prescription</span>
+                    <div class="hero-badges" id="rxHeroBadges"></div>
+                  </div>
+                  <div class="rx-raw-actions">
+                    <button type="button" class="btn-secondary btn-sm" id="copyRxBtn">Copy Text</button>
+                    <button type="button" class="btn-teal btn-sm" id="saveFullRxVaultBtn">Save to Health Records</button>
+                  </div>
+                  <pre class="rx-raw-text" id="rxRawText"></pre>
+                </div>
+
+                <div class="rx-section hidden" id="rxMedsSection">
+                  <div class="rx-section-head">
+                    <h3>Detected Medicines &amp; Uses</h3>
+                    <button type="button" class="btn-secondary btn-sm" id="searchAllRxUsesBtn">
+                      Check Uses
+                    </button>
+                  </div>
+                  <div class="rx-meds-list" id="rxMedsList"></div>
+                  <div class="verify-links hidden" id="rxGoogleSources"></div>
+                </div>
+
+                <div class="rx-section hidden" id="rxDetailsSection">
+                  <h3>Patient &amp; Visit Details</h3>
+                  <div class="rx-details-grid" id="rxDetailsGrid"></div>
+                </div>
+
+                <div class="rx-section hidden" id="rxAdviceSection">
+                  <h3>Doctor Advice &amp; Instructions</h3>
+                  <ul class="rx-advice-list" id="rxAdviceList"></ul>
+                </div>
+              </div>
+
+              <!-- Single Medicine Output (Clean Result + Verification first!) -->
+              <div class="result-content hidden" id="resultContent">
+                <div class="warning-banner hidden" id="pageWarning"></div>
+                <div class="prediction-hero">
+                  <div class="hero-top">
+                    <span class="hero-label">Recognized Medicine</span>
+                    <div class="hero-badges" id="heroBadges"></div>
+                  </div>
+                  <div class="hero-word-row">
+                    <div class="hero-word" id="finalPrediction">—</div>
+                    <div class="calc-actions">
+                      <button type="button" class="btn-secondary btn-sm" id="copyPredBtn">Copy</button>
+                      <button type="button" class="btn-secondary btn-sm" id="explorePredBtn">Open Explorer</button>
+                      <button type="button" class="btn-teal btn-sm" id="saveWordVaultBtn">Save Record</button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="verify-card hidden" id="verifyCard">
+                  <div class="verify-header">
+                    <div class="verify-title-row">
+                      <span class="verify-badge" id="verifyBadge">—</span>
+                      <span class="verify-confidence muted" id="verifyConfidence"></span>
+                    </div>
+                    <div class="verify-sources" id="verifySources"></div>
+                  </div>
+                  <div class="verify-body" id="verifyBody"></div>
+                  <div class="gemini-search-box hidden" id="geminiWordBox"></div>
+                  <div class="verify-footer">
+                    <div class="verify-links" id="verifyLinks"></div>
+                    <button type="button" class="btn-secondary btn-sm" id="geminiSearchWordBtn">
+                      Check Medicine Uses
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Technical OCR details hidden by default -->
+                <details class="scanner-advanced">
+                  <summary>Alternative matches &amp; scan details</summary>
+                  <div class="scanner-advanced-body">
+                    <div class="check-card hidden" id="checkCard">
+                      <div class="check-status" id="checkStatus"></div>
+                      <div class="check-metrics" id="checkMetrics"></div>
+                    </div>
+
+                    <div class="candidates-section">
+                      <h3>Alternative Matches (click to verify)</h3>
+                      <div class="candidates-list" id="candidatesList"></div>
+                    </div>
+
+                    <div class="visual-compare">
+                      <div class="compare-box">
+                        <div class="compare-label">Uploaded Image <span id="origDims" class="muted"></span></div>
+                        <div class="compare-img-wrap">
+                          <img id="resultInputImg" alt="Original input" />
+                        </div>
+                      </div>
+                      <div class="compare-box">
+                        <div class="compare-label">Processed Crop <span id="prepDims" class="muted"></span></div>
+                        <div class="compare-img-wrap dark">
+                          <img id="resultPrepImg" alt="Preprocessed crop" />
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="stages-grid">
+                      <div class="stage-item"><span class="stage-name">Open-Vocab</span><strong class="stage-val" id="stageOpenVocab">—</strong></div>
+                      <div class="stage-item"><span class="stage-name">Beam Top</span><strong class="stage-val" id="stageBeam">—</strong></div>
+                      <div class="stage-item"><span class="stage-name">Greedy</span><strong class="stage-val" id="stageGreedy">—</strong></div>
+                      <div class="stage-item"><span class="stage-name">Catalog Snap</span><strong class="stage-val" id="stageLexicon">Off</strong></div>
+                    </div>
+                  </div>
+                </details>
+              </div>
+
+              <div class="history-section">
+                <div class="history-header">
+                  <h3>Recent Scans</h3>
+                  <button type="button" class="btn-ghost btn-sm" id="clearHistoryBtn">Clear</button>
+                </div>
+                <div class="history-list" id="historyList">
+                  <div class="empty-note">Recent scans from this session appear here.</div>
+                </div>
+              </div>
+            </section>
+          </div>
+        </section>
+      </div>
+
+      <!-- ==================== PAGE 8: MEDICINE EXPLORER ==================== -->
+      <div class="page-view hidden" id="page-medicines">
+        <section class="page-section container">
+          <div class="panel tools-hero-panel">
+            <div class="tools-header-row">
+              <div>
+                <h2>Medicine Explorer</h2>
+                <p class="subtitle">Search 53,107 Bangladesh DGDA &amp; MedEx medicine products, then click any result to view uses, generic details, warnings, and pricing.</p>
+              </div>
+            </div>
+            <div class="dir-search-row">
+              <input type="search" id="medDirInput" placeholder="Search brand or generic (e.g. Napa, Seclo, Omeprazole, Azithromycin)..." />
+              <button type="button" class="btn-primary" id="medDirSearchBtn">Search Catalog</button>
+            </div>
+            <div class="tools-header-row" style="gap:10px;">
+              <div class="med-quick-chips" id="medQuickChips">
+                <span class="muted" style="font-size:12.5px;font-weight:600;">Popular:</span>
+                <button type="button" class="med-quick-chip" data-med-query="Napa">Napa</button>
+                <button type="button" class="med-quick-chip" data-med-query="Seclo">Seclo</button>
+                <button type="button" class="med-quick-chip" data-med-query="Sergel">Sergel</button>
+                <button type="button" class="med-quick-chip" data-med-query="Monas">Monas</button>
+                <button type="button" class="med-quick-chip" data-med-query="Azithromycin">Azithromycin</button>
+                <button type="button" class="med-quick-chip" data-med-query="Metformin">Metformin</button>
+              </div>
+              <span class="badge badge-neutral hidden" id="medResultsCount">0 matches</span>
+            </div>
+            <div class="med-explorer-layout">
+              <div class="dir-results-list" id="medDirResults" style="max-height:600px;">
+                <div class="empty-note">Type at least 2 characters or click a medicine above to explore brands, generics, and pricing.</div>
+              </div>
+              <div class="med-detail-panel" id="medDetailPanel">
+                <div class="empty-note">Select any medicine from the search results to view what it is used for, dosage forms, safety warnings, and alternatives.</div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ==================== PAGE 9: HEALTH TRACKER (VITALS) ==================== -->
+      <div class="page-view hidden" id="page-vitals">
+        <section class="page-section container">
+          <div class="panel tools-hero-panel">
+            <div class="tools-header-row">
+              <div>
+                <h2>Health Tracker · Vitals &amp; Trends</h2>
+                <p class="subtitle">Log Blood Pressure, Blood Sugar, Temperature, and Weight to spot trends for your doctor.</p>
+              </div>
+              <div class="calc-actions">
+                <button type="button" class="btn-secondary btn-sm" id="vitalsExportCsvBtn">Export CSV</button>
+                <button type="button" class="btn-secondary btn-sm" id="vitalsPrintBtn">Print Log</button>
+              </div>
+            </div>
+            <div class="warning-banner">
+              Personal tracking log only — not a medical diagnosis. Seek urgent care for crisis readings (such as BP ≥ 180/120 mmHg, blood sugar &lt; 70 mg/dL with confusion, or very high fever).
+            </div>
+
+            <div class="vitals-layout">
+              <div class="calc-card vitals-log-card">
+                <div class="tools-header-row" style="margin-bottom:2px;">
+                  <h3>Log Reading</h3>
+                  <span class="vitals-live-status hidden" id="vitalsLiveStatus"></span>
+                </div>
+                <div class="vitals-metric-tabs" role="tablist">
+                  <button type="button" class="vitals-tab-btn active" data-metric="bp">Blood Pressure</button>
+                  <button type="button" class="vitals-tab-btn" data-metric="glucose">Blood Sugar</button>
+                  <button type="button" class="vitals-tab-btn" data-metric="temp">Temperature</button>
+                  <button type="button" class="vitals-tab-btn" data-metric="weight">Weight</button>
+                </div>
+
+                <form id="vitalsForm" class="calc-form">
+                  <div id="vitalsBpFields" class="vitals-bp-grid">
+                    <label>Systolic (mmHg)<input type="number" id="vitalSys" min="40" max="300" step="1" placeholder="120" /></label>
+                    <label>Diastolic (mmHg)<input type="number" id="vitalDia" min="20" max="200" step="1" placeholder="80" /></label>
+                  </div>
+                  <div id="vitalsPulseField" class="hidden">
+                    <label>Pulse (bpm, optional)<input type="number" id="vitalPulse" min="25" max="250" step="1" placeholder="72" /></label>
+                  </div>
+                  <div id="vitalsSingleFields" class="calc-row hidden">
+                    <label><span id="vitalSingleLabel">Value</span><input type="number" id="vitalVal1" step="0.1" placeholder="100" /></label>
+                    <label id="vitalUnitWrap">Unit<select id="vitalUnit"></select></label>
+                  </div>
+                  <div class="vitals-context-row">
+                    <span class="vitals-field-label">Context / Timing</span>
+                    <div class="vitals-quick-chips hidden" id="vitalsContextChips"></div>
+                  </div>
+                  <div class="calc-row">
+                    <label id="vitalContextWrap" class="hidden">Context / Timing
+                      <select id="vitalContext">
+                        <option value="Resting">Resting</option>
+                        <option value="Morning">Morning</option>
+                        <option value="Evening">Evening</option>
+                      </select>
+                    </label>
+                    <label style="grid-column:1 / -1;">Date &amp; Time<input type="datetime-local" id="vitalRecordedAt" /></label>
+                  </div>
+                  <label>Notes (optional)<input type="text" id="vitalNotes" maxlength="200" placeholder="e.g. After morning medicine..." /></label>
+                  <button type="submit" class="btn-primary btn-sm" id="vitalSaveBtn">Save Reading</button>
+                  <div class="error-banner hidden" id="vitalsError"></div>
+                  <div class="vitals-save-toast hidden" id="vitalsSaveToast"></div>
+                </form>
+              </div>
+
+              <div class="vitals-right">
+                <div class="vitals-summary-strip" id="vitalsSummaryStrip">
+                  <div class="vitals-stat-card">
+                    <span class="vitals-stat-label">Latest</span>
+                    <strong class="vitals-stat-value" id="vitalsStatLatest">—</strong>
+                    <span class="vitals-stat-sub" id="vitalsStatLatestMeta">No entries yet</span>
+                  </div>
+                  <div class="vitals-stat-card">
+                    <span class="vitals-stat-label">Average</span>
+                    <strong class="vitals-stat-value" id="vitalsStatAvg">—</strong>
+                    <span class="vitals-stat-sub" id="vitalsStatAvgMeta">Across logged entries</span>
+                  </div>
+                  <div class="vitals-stat-card">
+                    <span class="vitals-stat-label">Min – Max</span>
+                    <strong class="vitals-stat-value" id="vitalsStatRange">—</strong>
+                    <span class="vitals-stat-sub" id="vitalsStatTarget">Normal band</span>
+                  </div>
+                </div>
+
+                <div class="calc-card">
+                  <div class="tools-header-row">
+                    <div>
+                      <h3 id="vitalsChartTitle">Blood Pressure Trend</h3>
+                      <span class="muted" id="vitalsLatestSummary" style="font-size:12.5px;">No readings logged yet</span>
+                    </div>
+                    <div class="vitals-chart-legend" id="vitalsChartLegend"></div>
+                  </div>
+                  <div class="vitals-chart-wrap">
+                    <canvas id="vitalsChart" width="700" height="220"></canvas>
+                  </div>
+                </div>
+                <div class="calc-card">
+                  <div class="tools-header-row">
+                    <h3>Recorded History</h3>
+                    <span class="muted" id="vitalsCountLabel">0 entries</span>
+                  </div>
+                  <div class="vitals-history" id="vitalsHistoryList">
+                    <div class="empty-note">No readings recorded for this vital yet.</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ==================== PAGE 10: HEALTH RECORDS & EMERGENCY CARD ==================== -->
+      <div class="page-view hidden" id="page-vault">
+        <section class="page-section container">
+          <div class="panel tools-hero-panel">
+            <div class="tools-header-row">
+              <div>
+                <h2>Health Records &amp; Emergency Card</h2>
+                <p class="subtitle">Organize medical documents, saved prescriptions, vaccinations, and your printable emergency card.</p>
+              </div>
+              <div class="calc-actions">
+                <button type="button" class="btn-secondary btn-sm" id="vaultCopyCardBtn">Copy Emergency Summary</button>
+                <button type="button" class="btn-primary btn-sm" id="vaultPrintCardBtn">Print Emergency Card</button>
+              </div>
+            </div>
+            <div class="warning-banner">
+              Stored locally in SQLite scoped to your signed-in account or browser profile ID. Avoid entering sensitive details on shared computers.
+            </div>
+
+            <div class="vault-top-grid">
+              <div class="calc-card">
+                <div class="tools-header-row">
+                  <h3>Emergency Profile</h3>
+                  <span class="badge badge-warn hidden" id="vpDraftBadge">Unsaved edits</span>
+                </div>
+                <form id="vaultProfileForm" class="calc-form">
+                  <div class="calc-row">
+                    <label>Full Name<input type="text" id="vpName" maxlength="120" placeholder="Patient name" /></label>
+                    <label>Age / Date of Birth<input type="text" id="vpAgeDob" maxlength="60" placeholder="e.g. 34 yrs or 1992-05-10" /></label>
+                  </div>
+                  <div class="calc-row">
+                    <label>Blood Group
+                      <select id="vpBloodGroup">
+                        <option value="Unknown">Unknown</option>
+                        <option value="A+">A+</option><option value="A-">A-</option>
+                        <option value="B+">B+</option><option value="B-">B-</option>
+                        <option value="AB+">AB+</option><option value="AB-">AB-</option>
+                        <option value="O+">O+</option><option value="O-">O-</option>
+                      </select>
+                    </label>
+                    <label>Emergency Contact Phone<input type="text" id="vpEmergPhone" maxlength="40" placeholder="e.g. +8801XXXXXXXXX" /></label>
+                  </div>
+                  <label>Emergency Contact Name &amp; Relation<input type="text" id="vpEmergName" maxlength="120" placeholder="e.g. Father / Spouse" /></label>
+                  <label>Known Drug / Food Allergies<input type="text" id="vpAllergies" maxlength="400" placeholder="e.g. Penicillin, Sulfa drugs" /></label>
+                  <div class="vitals-quick-chips" id="vpAllergyChips" aria-label="Common allergies">
+                    <button type="button" class="vitals-chip" data-allergy="None">None</button>
+                    <button type="button" class="vitals-chip" data-allergy="Penicillin">Penicillin</button>
+                    <button type="button" class="vitals-chip" data-allergy="Sulfa drugs">Sulfa drugs</button>
+                    <button type="button" class="vitals-chip" data-allergy="Aspirin">Aspirin</button>
+                    <button type="button" class="vitals-chip" data-allergy="NSAIDs">NSAIDs</button>
+                    <button type="button" class="vitals-chip" data-allergy="Latex">Latex</button>
+                  </div>
+                  <label>Chronic Conditions<input type="text" id="vpConditions" maxlength="400" placeholder="e.g. Type 2 Diabetes, Hypertension" /></label>
+                  <label>Regular / Current Medications<input type="text" id="vpMeds" maxlength="500" placeholder="e.g. Metformin 500mg, Losartan 50mg" /></label>
+                  <button type="submit" class="btn-primary btn-sm" id="vpSaveBtn">Save Emergency Profile</button>
+                  <div class="error-banner hidden" id="vaultProfileError"></div>
+                  <div class="calc-result hidden" id="vaultProfileSaved"></div>
+                </form>
+              </div>
+
+              <div class="emergency-card-preview" id="emergencyCardPreview">
+                <div class="ec-header">
+                  <div>
+                    <span class="ec-tag">MEDICAL EMERGENCY CARD</span>
+                    <h3 id="ecName">Patient Name Not Set</h3>
+                    <div class="muted" id="ecAgeDob">—</div>
+                  </div>
+                  <div class="ec-blood-badge" id="ecBloodGroup">Unknown</div>
+                </div>
+                <div class="ec-allergy-box" id="ecAllergiesBox">
+                  <strong>Allergies:</strong> <span id="ecAllergies">None recorded</span>
+                </div>
+                <div class="ec-row"><strong>Conditions:</strong> <span id="ecConditions">None recorded</span></div>
+                <div class="ec-row"><strong>Current Medications:</strong> <span id="ecMeds">None recorded</span></div>
+                <div class="ec-row"><strong>Emergency Contact:</strong> <span id="ecContact">Not set</span></div>
+              </div>
+            </div>
+
+            <div class="vault-records-grid">
+              <div class="calc-card">
+                <div class="tools-header-row">
+                  <h3>Add Medical Record</h3>
+                  <button type="button" class="btn-secondary btn-sm hidden" id="vaultImportScanBtn">Import Last Scan</button>
+                </div>
+                <form id="vaultRecordForm" class="calc-form">
+                  <div class="calc-row">
+                    <label>Record Type
+                      <select id="vrType">
+                        <option value="prescription">Prescription</option>
+                        <option value="lab_report">Lab Report</option>
+                        <option value="vaccination">Vaccination</option>
+                        <option value="discharge">Hospital / Discharge</option>
+                        <option value="other">Other</option>
+                      </select>
+                    </label>
+                    <label>Date<input type="date" id="vrDate" /></label>
+                  </div>
+                  <label>Title<input type="text" id="vrTitle" maxlength="160" placeholder="e.g. Fever Prescription, CBC Report" /></label>
+                  <label>Doctor / Hospital / Lab (optional)<input type="text" id="vrFacility" maxlength="160" placeholder="e.g. Dhaka Medical / LabAid" /></label>
+                  <label>Summary / Medicines / Notes<textarea id="vrSummary" rows="3" maxlength="1500" placeholder="Key medicines, test highlights..."></textarea></label>
+                  <button type="submit" class="btn-primary btn-sm">Save to Health Vault</button>
+                  <div class="error-banner hidden" id="vaultRecordError"></div>
+                  <div class="vitals-save-toast hidden" id="vaultRecordSaved"></div>
+                </form>
+              </div>
+
+              <div class="calc-card">
+                <div class="tools-header-row">
+                  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                    <h3>Saved Health Records</h3>
+                    <span class="badge badge-neutral" id="vrCountBadge">0</span>
+                  </div>
+                  <div class="calc-actions">
+                    <select id="vrFilterType" aria-label="Filter saved records">
+                      <option value="">All Types</option>
+                      <option value="prescription">Prescriptions</option>
+                      <option value="lab_report">Lab Reports</option>
+                      <option value="vaccination">Vaccinations</option>
+                      <option value="discharge">Hospital / Discharge</option>
+                      <option value="other">Other</option>
+                    </select>
+                    <button type="button" class="btn-secondary btn-sm" id="vrExportJsonBtn">Export JSON</button>
+                  </div>
+                </div>
+                <input type="search" id="vrSearchInput" placeholder="Filter records by title, doctor, or medicine..." />
+                <div class="vitals-history" id="vaultRecordsList">
+                  <div class="empty-note">No records saved in your vault yet.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ==================== PAGE 11: FIND HEALTHCARE ==================== -->
+      <div class="page-view hidden" id="page-healthcare">
+        <section class="page-section container">
+          <div class="panel tools-hero-panel">
+            <div class="tools-header-row">
+              <div>
+                <h2>Find Healthcare · Hospitals, Pharmacies &amp; Hotlines</h2>
+                <p class="subtitle">Locate nearby hospitals, clinics, laboratories, and pharmacies on an interactive map, plus verified Bangladesh emergency helplines.</p>
+              </div>
+            </div>
+
+            <div class="hotlines-row" id="hotlinesRow"></div>
+
+            <div class="calc-card">
+              <div class="dir-search-row">
+                <input type="search" id="placeQueryInput" placeholder="Enter your area, street, or city (or click anywhere on the map)..." />
+                <button type="button" class="btn-secondary btn-sm" id="searchPlaceBtn">Go to Place</button>
+              </div>
+              <div class="med-quick-chips" id="placeQuickChips">
+                <span class="muted" style="font-size:12.5px;font-weight:600;">Quick areas:</span>
+                <button type="button" class="med-quick-chip" data-place-query="Dhaka, Bangladesh">Dhaka</button>
+                <button type="button" class="med-quick-chip" data-place-query="Chattogram, Bangladesh">Chattogram</button>
+                <button type="button" class="med-quick-chip" data-place-query="Sylhet, Bangladesh">Sylhet</button>
+                <button type="button" class="med-quick-chip" data-place-query="Rajshahi, Bangladesh">Rajshahi</button>
+                <button type="button" class="med-quick-chip" data-place-query="Khulna, Bangladesh">Khulna</button>
+              </div>
+              <div class="dir-controls">
+                <button type="button" class="btn-primary btn-sm" id="useMyLocBtn">Detect My Location</button>
+                <span class="pill pill-accent" id="currentLocationPill">Detecting your location...</span>
+                <div class="vitals-quick-chips" id="nearbyFilterChips" role="group" aria-label="Facility type filter">
+                  <button type="button" class="vitals-chip active" data-kind="all">All Medical</button>
+                  <button type="button" class="vitals-chip" data-kind="hospital">Hospitals &amp; Clinics</button>
+                  <button type="button" class="vitals-chip" data-kind="pharmacy">Pharmacies</button>
+                </div>
+                <select id="nearbyKindSelect" class="hidden" aria-label="Place type">
+                  <option value="pharmacy">Pharmacies</option>
+                  <option value="hospital">Hospitals &amp; Clinics</option>
+                  <option value="all" selected>All Medical (Hospitals, Clinics, Pharmacies)</option>
+                </select>
+                <button type="button" class="btn-teal btn-sm" id="findNearbyBtn">Refresh Nearby</button>
+              </div>
+              <div class="tools-header-row" style="gap:10px;">
+                <div class="muted" id="nearbyStatusLabel">Detecting your location automatically... You can also type an area above or click anywhere on the map.</div>
+                <div class="vitals-chart-legend" style="flex-shrink:0;">
+                  <span class="legend-item"><span class="legend-dot pin-you"></span>You</span>
+                  <span class="legend-item"><span class="legend-dot pin-hosp"></span>Hospital</span>
+                  <span class="legend-item"><span class="legend-dot pin-pharm"></span>Pharmacy</span>
+                </div>
+              </div>
+
+              <div class="healthcare-layout">
+                <div class="interactive-map-frame" id="healthcareMapFrame">
+                  <div id="healthcareMap" style="width:100%;height:100%;"></div>
+                </div>
+                <div class="dir-results-list" id="nearbyResults">
+                  <div class="empty-note">Detecting your location to load nearby hospitals, clinics, and pharmacies...</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ==================== PAGE 12: HEALTH TOOLS (Calculators, First-Aid, Lab Prep) ==================== -->
+      <div class="page-view hidden" id="page-tools">
+        <section class="page-section container">
+          <div class="panel tools-hero-panel">
+            <div class="tools-header-row">
+              <div>
+                <h2>Health Tools · Calculators, First-Aid &amp; Lab Prep</h2>
+                <p class="subtitle">Clinical calculators, urgent first-aid Do/Do-Not steps, and diagnostic lab preparation guides.</p>
+              </div>
+              <a href="tel:999" class="btn-emergency">Call Emergency (999)</a>
+            </div>
+
+            <div class="tools-segment-bar" role="tablist" aria-label="Health tools sections">
+              <button type="button" class="tools-segment-btn active" data-tool-tab="calculators">Clinical Calculators</button>
+              <button type="button" class="tools-segment-btn" data-tool-tab="firstaid">First-Aid Guides</button>
+              <button type="button" class="tools-segment-btn" data-tool-tab="labprep">Lab Test Preparation</button>
+            </div>
+
+            <!-- Segment 1: Calculators -->
+            <div id="tool-panel-calculators">
+              <div class="warning-banner" style="margin-bottom:14px;">
+                Reference estimates only — not a medical diagnosis or prescription. Always confirm doses and pregnancy dates with a licensed doctor.
+              </div>
+              <div class="calc-grid">
+                <div class="calc-card">
+                  <h3>Body Mass Index (BMI)</h3>
+                  <p class="calc-desc">Checks weight-for-height category with South Asian / WHO context.</p>
+                  <div class="calc-form">
+                    <div class="calc-row">
+                      <label>Weight (kg)<input type="number" id="bmiWeight" min="10" max="300" step="0.1" placeholder="e.g. 68" /></label>
+                      <label>Height (cm)<input type="number" id="bmiHeight" min="50" max="250" step="0.5" placeholder="e.g. 170" /></label>
+                    </div>
+                    <button type="button" class="btn-primary btn-sm" id="calcBmiBtn">Calculate BMI</button>
+                    <div class="calc-result hidden" id="bmiResult"></div>
+                  </div>
+                </div>
+
+                <div class="calc-card">
+                  <h3>HbA1c ↔ Average Glucose</h3>
+                  <p class="calc-desc">Converts HbA1c (%) to 3-month average blood sugar using the ADAG formula.</p>
+                  <div class="calc-form">
+                    <div class="calc-row">
+                      <label>HbA1c (%)<input type="number" id="hba1cInput" min="3.5" max="20" step="0.1" placeholder="e.g. 6.5" /></label>
+                      <label>Avg Glucose (mg/dL)<input type="number" id="eagInput" min="40" max="600" step="1" placeholder="e.g. 140" /></label>
+                    </div>
+                    <div class="calc-actions">
+                      <button type="button" class="btn-primary btn-sm" id="calcFromHba1cBtn">From HbA1c %</button>
+                      <button type="button" class="btn-secondary btn-sm" id="calcFromEagBtn">From mg/dL</button>
+                    </div>
+                    <div class="calc-result hidden" id="hba1cResult"></div>
+                  </div>
+                </div>
+
+                <div class="calc-card">
+                  <h3>Pregnancy Due Date</h3>
+                  <p class="calc-desc">Estimates gestational week, trimester, and EDD (Naegele’s rule: LMP + 280 days).</p>
+                  <div class="calc-form">
+                    <label>First Day of Last Period (LMP)<input type="date" id="lmpDateInput" /></label>
+                    <button type="button" class="btn-primary btn-sm" id="calcEddBtn">Estimate Due Date</button>
+                    <div class="calc-result hidden" id="eddResult"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Segment 2: First-Aid -->
+            <div id="tool-panel-firstaid" class="hidden">
+              <div class="warning-banner" style="margin-bottom:14px;">
+                Informational first-aid reference only. For life-threatening emergencies, unconsciousness, chest pain, or breathing trouble, call 999 immediately.
+              </div>
+              <div class="firstaid-toolbar" style="margin-bottom:14px;">
+                <input type="search" id="firstaidSearch" placeholder="Search emergency (burns, bleeding, choking, fever, ORS, stroke)..." />
+                <div class="vitals-quick-chips" id="firstaidSeverityChips" role="group" aria-label="Filter urgency">
+                  <button type="button" class="vitals-chip active" data-severity="all">All (8)</button>
+                  <button type="button" class="vitals-chip" data-severity="urgent">Urgent (5)</button>
+                  <button type="button" class="vitals-chip" data-severity="caution">Care (3)</button>
+                </div>
+              </div>
+              <div class="firstaid-grid" id="firstaidGrid"></div>
+            </div>
+
+            <!-- Segment 3: Lab Test Preparation -->
+            <div id="tool-panel-labprep" class="hidden">
+              <div class="tools-header-row" style="margin-bottom:14px;">
+                <div>
+                  <h3 style="margin:0;">Common Lab &amp; Diagnostic Test Prep Guide</h3>
+                  <p class="calc-desc">Check sample type and fasting requirements before visiting a diagnostic laboratory.</p>
+                </div>
+                <input type="search" id="labTestSearch" class="dir-inline-search" placeholder="Filter tests (CBC, HbA1c, Dengue, Lipid)..." />
+              </div>
+              <div class="lab-tests-grid" id="labTestsGrid"></div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-col">
+            <a href="#home" class="brand-link" data-nav-page="home" style="margin-bottom:10px;">
+              <span class="brand-logo" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/><rect x="3" y="3" width="18" height="18" rx="5" stroke-width="1.8"/></svg>
+              </span>
+              <span>MediCare</span>
+            </a>
+            <p class="muted" style="font-size:13.5px;margin:8px 0 0;max-width:34ch;">
+              Healthcare, made clearer. Prescription recognition, verified medicine information, and organized personal health records.
+            </p>
+          </div>
+          <div class="footer-col">
+            <h4>Platform</h4>
+            <ul class="footer-links">
+              <li><button type="button" data-nav-page="home">Home</button></li>
+              <li><button type="button" data-nav-page="features">Features</button></li>
+              <li><button type="button" data-nav-page="about">About</button></li>
+              <li><button type="button" data-nav-page="contact">Contact</button></li>
+              <li><a href="/mobile">Mobile Reference</a></li>
+              <li><a href="/dark" id="footerDarkModeLink">Dark Mode UI</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Healthcare Workspace</h4>
+            <ul class="footer-links">
+              <li><button type="button" data-nav-page="scanner">Prescription Scanner</button></li>
+              <li><button type="button" data-nav-page="medicines">Medicine Explorer</button></li>
+              <li><button type="button" data-nav-page="vitals">Health Tracker</button></li>
+              <li><button type="button" data-nav-page="vault">Health Records</button></li>
+              <li><button type="button" data-nav-page="healthcare">Find Healthcare</button></li>
+              <li><button type="button" data-nav-page="tools">Health Tools</button></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Trust &amp; Legal</h4>
+            <ul class="footer-links">
+              <li><button type="button" data-legal="privacy">Privacy Policy</button></li>
+              <li><button type="button" data-legal="terms">Terms and Conditions</button></li>
+              <li><button type="button" data-legal="disclaimer">Medical Disclaimer</button></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>© 2026 MediCare · Powered by RxHandBD-ML &amp; DGDA/MedEx + NIH/FDA catalogs</span>
+          <span>Informational assistance only — always verify prescriptions with a licensed doctor or pharmacist.</span>
+        </div>
+      </div>
+    </footer>
+      </div>
+    </div>
+
+    <!-- Mobile All Clinical Tools Bottom Sheet -->
+    <div class="mobile-tools-backdrop hidden" id="mobileToolsBackdrop"></div>
+    <div class="mobile-tools-sheet hidden" id="mobileToolsSheet" role="dialog" aria-modal="true" aria-labelledby="mobileToolsTitle">
+      <div class="mobile-tools-head">
+        <span id="mobileToolsTitle">All Clinical Tools</span>
+        <button type="button" class="btn-ghost btn-sm" id="closeMobileToolsBtn">Done</button>
+      </div>
+      <div class="mobile-tools-grid">
+        <button type="button" class="mobile-tool-card" data-nav-page="scanner">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/></svg>
+          <div>
+            <strong>Rx Scanner</strong>
+            <span>Read handwriting</span>
+          </div>
+        </button>
+        <button type="button" class="mobile-tool-card" data-nav-page="medicines">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/></svg>
+          <div>
+            <strong>Medicines</strong>
+            <span>53,107 catalog</span>
+          </div>
+        </button>
+        <button type="button" class="mobile-tool-card" data-nav-page="vitals">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/></svg>
+          <div>
+            <strong>Health Tracker</strong>
+            <span>BP &amp; blood sugar</span>
+          </div>
+        </button>
+        <button type="button" class="mobile-tool-card" data-nav-page="vault">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M12 18v-6"/><path d="M9 15h6"/></svg>
+          <div>
+            <strong>Health Records</strong>
+            <span>Vault &amp; ID card</span>
+          </div>
+        </button>
+        <button type="button" class="mobile-tool-card" data-nav-page="healthcare">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+          <div>
+            <strong>Find Healthcare</strong>
+            <span>Clinics &amp; 999</span>
+          </div>
+        </button>
+        <button type="button" class="mobile-tool-card" data-nav-page="tools">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16" y1="14" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></svg>
+          <div>
+            <strong>Health Tools</strong>
+            <span>BMI &amp; first-aid</span>
+          </div>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Bottom Quick Navigation -->
+    <nav class="mobile-bottom-bar" aria-label="Quick mobile navigation">
+      <button type="button" class="mobile-bottom-btn" data-nav-page="scanner">
+        <svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/></svg>
+        <span>Scan</span>
+      </button>
+      <button type="button" class="mobile-bottom-btn" data-nav-page="medicines">
+        <svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/></svg>
+        <span>Meds</span>
+      </button>
+      <button type="button" class="mobile-bottom-btn" data-nav-page="vitals">
+        <svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+        <span>Vitals</span>
+      </button>
+      <button type="button" class="mobile-bottom-btn" data-nav-page="vault">
+        <svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M12 18v-6"/><path d="M9 15h6"/></svg>
+        <span>Records</span>
+      </button>
+      <button type="button" class="mobile-bottom-btn" id="mobileToolsBtn" aria-expanded="false" aria-controls="mobileToolsSheet">
+        <svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
+        <span>Tools</span>
+      </button>
+    </nav>
+
+    <!-- Legal Modal -->
+    <div class="modal-backdrop hidden" id="legalModal" role="dialog" aria-modal="true" aria-labelledby="legalModalTitle">
+      <div class="modal-card">
+        <div class="modal-head">
+          <h2 id="legalModalTitle">Medical Disclaimer</h2>
+          <button type="button" class="btn-ghost btn-sm" id="closeLegalModalBtn">Close</button>
+        </div>
+        <div id="legalModalBody" style="font-size:14px;color:var(--muted);line-height:1.65;"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/medicare.js"></script>
+  <script src="/static/app.js"></script>
+  <script src="/static/tools.js"></script>
+  <script src="/static/vitals.js"></script>
+  <script src="/static/directory.js"></script>
+  <script src="/static/vault.js"></script>
+</body>
+</html>

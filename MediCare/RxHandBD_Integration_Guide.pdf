@@ -1,0 +1,253 @@
+%PDF-1.4
+1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj
+2 0 obj << /Type /Pages /Kids [6 0 R 8 0 R 10 0 R 12 0 R] /Count 4 >> endobj
+3 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> endobj
+4 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >> endobj
+5 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Courier >> endobj
+6 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 7 0 R >> endobj
+7 0 obj << /Length 6895 >> stream
+0.060 0.140 0.350 rg 46.00 727.89 503.28 66.00 re f
+BT /F2 18.00 Tf 1.000 1.000 1.000 rg 62.00 767.89 Td (RxHandBD-ML Integration Guide) Tj ET
+BT /F1 9.80 Tf 0.800 0.870 0.960 rg 62.00 745.89 Td (How to Add the 5-Model Prescription Handwriting Ensemble \(CRNN + Transformer + CTC\) to Your Project) Tj ET
+BT /F2 12.50 Tf 0.060 0.110 0.250 rg 46.00 703.89 Td (1. Model Summary & Verified Performance) Tj ET
+0.150 0.390 0.920 rg 46.00 698.89 503.28 1.30 re f
+BT /F1 9.60 Tf 0.120 0.160 0.230 rg 46.00 685.89 Td (This recognizer combines 5 diverse multi-resolution sequence models \(ResCRNN, SEResCRNN-GRU,) Tj ET
+BT /F1 9.60 Tf 0.120 0.160 0.230 rg 46.00 672.26 Td (SEResCRNN-BiLSTM at 48x224, plus Hybrid64CRNN-GRU and Hybrid64CRNN-LSTM Transformer-Attention at 64x256\)) Tj ET
+BT /F1 9.60 Tf 0.120 0.160 0.230 rg 46.00 658.63 Td (via alignment-invariant N-best CTC beam fusion and a Character 4-gram LM.) Tj ET
+0.910 0.950 1.000 rg 0.780 0.840 0.910 RG 0.70 w 46.00 627.99 503.00 18.00 re B
+BT /F2 8.80 Tf 0.120 0.230 0.540 rg 52.00 633.49 Td (Metric / Property) Tj ET
+BT /F2 8.80 Tf 0.120 0.230 0.540 rg 257.00 633.49 Td (Value) Tj ET
+1.000 1.000 1.000 rg 0.820 0.860 0.910 RG 0.70 w 46.00 609.99 503.00 18.00 re B
+BT /F1 8.60 Tf 0.120 0.160 0.230 rg 52.00 615.49 Td (Preprocessed Inputs & Alphabet) Tj ET
+BT /F1 8.60 Tf 0.120 0.160 0.230 rg 257.00 615.49 Td (48x224 & 64x256 grayscale \(auto-cropped\); 68 chars + blank \(69 classes\)) Tj ET
+0.980 0.990 1.000 rg 0.820 0.860 0.910 RG 0.70 w 46.00 591.99 503.00 18.00 re B
+BT /F1 8.60 Tf 0.120 0.160 0.230 rg 52.00 597.49 Td (Ensemble Checkpoints \(5 models\)) Tj ET
+BT /F1 8.60 Tf 0.120 0.160 0.230 rg 257.00 597.49 Td (best_model\(.10\) + se_f1\(.20\) + _lstm_f2\(.20\) + h64_f3\(.26\) + h64_lstm_f4\(.24\)) Tj ET
+1.000 1.000 1.000 rg 0.820 0.860 0.910 RG 0.70 w 46.00 573.99 503.00 18.00 re B
+BT /F1 8.60 Tf 0.120 0.160 0.230 rg 52.00 579.49 Td (Full Raw Test_Set \(n=1,115, Open-Vocab\)) Tj ET
+BT /F1 8.60 Tf 0.120 0.160 0.230 rg 257.00 579.49 Td (CER: 25.68% \(CI: 22.74%\) | WordAcc: 44.04% \(CI: 51.84%\)) Tj ET
+0.980 0.990 1.000 rg 0.820 0.860 0.910 RG 0.70 w 46.00 555.99 503.00 18.00 re B
+BT /F1 8.60 Tf 0.120 0.160 0.230 rg 52.00 561.49 Td (Full Raw Test_Set \(n=1,115, +TrainVocab\)) Tj ET
+BT /F1 8.60 Tf 0.120 0.160 0.230 rg 257.00 561.49 Td (CER: 25.34% \(CI: 22.29%\) | WordAcc: 45.38% \(CI: 54.35%\)) Tj ET
+1.000 1.000 1.000 rg 0.820 0.860 0.910 RG 0.70 w 46.00 537.99 503.00 18.00 re B
+BT /F1 8.60 Tf 0.120 0.160 0.230 rg 52.00 543.49 Td (Aligned Clean Test \(n=1,052, Open-Vocab\)) Tj ET
+BT /F1 8.60 Tf 0.120 0.160 0.230 rg 257.00 543.49 Td (CER: 21.46% \(CI: 18.52%\) | WordAcc: 46.67% \(CI: 54.94%\)) Tj ET
+0.980 0.990 1.000 rg 0.820 0.860 0.910 RG 0.70 w 46.00 519.99 503.00 18.00 re B
+BT /F1 8.60 Tf 0.120 0.160 0.230 rg 52.00 525.49 Td (Aligned Clean Test \(n=1,052, +TrainVocab\)) Tj ET
+BT /F1 8.60 Tf 0.120 0.160 0.230 rg 257.00 525.49 Td (CER: 21.09% \(CI: 18.04%\) | WordAcc: 48.10% \(CI: 57.60%\)) Tj ET
+1.000 1.000 1.000 rg 0.820 0.860 0.910 RG 0.70 w 46.00 501.99 503.00 18.00 re B
+BT /F1 8.60 Tf 0.120 0.160 0.230 rg 52.00 507.49 Td (Aligned Seen vs Unseen Exact WordAcc) Tj ET
+BT /F1 8.60 Tf 0.120 0.160 0.230 rg 257.00 507.49 Td (Seen \(+Vocab\): 67.61% \(75.71% CI\) | Unseen Open: 30.52% \(39.54% CI\)) Tj ET
+BT /F2 12.50 Tf 0.060 0.110 0.250 rg 46.00 483.99 Td (2. Files Required in Your Project) Tj ET
+0.150 0.390 0.920 rg 46.00 478.99 503.28 1.30 re f
+BT /F1 9.60 Tf 0.120 0.160 0.230 rg 46.00 465.99 Td (Copy only the inference files and trained weights below from C:\\Users\\HP\\OneDrive\\Desktop\\MODEL into) Tj ET
+BT /F1 9.60 Tf 0.120 0.160 0.230 rg 46.00 452.36 Td (your project \(for example into a subfolder named rx_ocr/\). You do NOT need train.py, evaluate.py, the) Tj ET
+BT /F1 9.60 Tf 0.120 0.160 0.230 rg 46.00 438.73 Td (dataset, or outputs/.) Tj ET
+0.910 0.950 1.000 rg 0.780 0.840 0.910 RG 0.70 w 46.00 408.10 503.00 18.00 re B
+BT /F2 8.80 Tf 0.120 0.230 0.540 rg 52.00 413.60 Td (File / Folder) Tj ET
+BT /F2 8.80 Tf 0.120 0.230 0.540 rg 247.00 413.60 Td (Required) Tj ET
+BT /F2 8.80 Tf 0.120 0.230 0.540 rg 299.00 413.60 Td (Purpose) Tj ET
+1.000 1.000 1.000 rg 0.820 0.860 0.910 RG 0.70 w 46.00 390.10 503.00 18.00 re B
+BT /F1 8.60 Tf 0.120 0.160 0.230 rg 52.00 395.60 Td (predict.py) Tj ET
+BT /F1 8.60 Tf 0.120 0.160 0.230 rg 247.00 395.60 Td (Yes) Tj ET
+BT /F1 8.60 Tf 0.120 0.160 0.230 rg 299.00 395.60 Td (Provides PrescriptionRecognizer \(5-model multi-res predict_image / predict_pil\) & CLI) Tj ET
+0.980 0.990 1.000 rg 0.820 0.860 0.910 RG 0.70 w 46.00 372.10 503.00 18.00 re B
+BT /F1 8.60 Tf 0.120 0.160 0.230 rg 52.00 377.60 Td (src/__init__.py, config.py, charset.py) Tj ET
+BT /F1 8.60 Tf 0.120 0.160 0.230 rg 247.00 377.60 Td (Yes) Tj ET
+BT /F1 8.60 Tf 0.120 0.160 0.230 rg 299.00 377.60 Td (Paths, character encoding, and label normalization) Tj ET
+1.000 1.000 1.000 rg 0.820 0.860 0.910 RG 0.70 w 46.00 354.10 503.00 18.00 re B
+BT /F1 8.60 Tf 0.120 0.160 0.230 rg 52.00 359.60 Td (src/preprocess.py, model.py, decode.py) Tj ET
+BT /F1 8.60 Tf 0.120 0.160 0.230 rg 247.00 359.60 Td (Yes) Tj ET
+BT /F1 8.60 Tf 0.120 0.160 0.230 rg 299.00 359.60 Td (Ink cropping, CRNN/Hybrid64 models, N-best fusion & CharNgramLM) Tj ET
+0.980 0.990 1.000 rg 0.820 0.860 0.910 RG 0.70 w 46.00 336.10 503.00 18.00 re B
+BT /F1 8.60 Tf 0.120 0.160 0.230 rg 52.00 341.60 Td (checkpoints/*.pt \(5 model files\)) Tj ET
+BT /F1 8.60 Tf 0.120 0.160 0.230 rg 247.00 341.60 Td (Yes) Tj ET
+BT /F1 8.60 Tf 0.120 0.160 0.230 rg 299.00 341.60 Td (best_model, serescrnn_f1, serescrnn_lstm_f2, hybrid64_f3, hybrid64_lstm_f4) Tj ET
+1.000 1.000 1.000 rg 0.820 0.860 0.910 RG 0.70 w 46.00 318.10 503.00 18.00 re B
+BT /F1 8.60 Tf 0.120 0.160 0.230 rg 52.00 323.60 Td (checkpoints/charset.json & lm_stats.json) Tj ET
+BT /F1 8.60 Tf 0.120 0.160 0.230 rg 247.00 323.60 Td (Yes) Tj ET
+BT /F1 8.60 Tf 0.120 0.160 0.230 rg 299.00 323.60 Td (Character table \(68 chars\) and Character 4-gram LM statistics) Tj ET
+0.980 0.990 1.000 rg 0.820 0.860 0.910 RG 0.70 w 46.00 300.10 503.00 18.00 re B
+BT /F1 8.60 Tf 0.120 0.160 0.230 rg 52.00 305.60 Td (checkpoints/train_vocab.json) Tj ET
+BT /F1 8.60 Tf 0.120 0.160 0.230 rg 247.00 305.60 Td (Optional) Tj ET
+BT /F1 8.60 Tf 0.120 0.160 0.230 rg 299.00 305.60 Td (1,440 known medicine labels \(for --lexicon / use_lexicon=True\)) Tj ET
+1.000 1.000 1.000 rg 0.820 0.860 0.910 RG 0.70 w 46.00 282.10 503.00 18.00 re B
+BT /F1 8.60 Tf 0.120 0.160 0.230 rg 52.00 287.60 Td (requirements.txt) Tj ET
+BT /F1 8.60 Tf 0.120 0.160 0.230 rg 247.00 287.60 Td (Yes) Tj ET
+BT /F1 8.60 Tf 0.120 0.160 0.230 rg 299.00 287.60 Td (torch, torchvision, pillow, numpy, pandas, rapidfuzz) Tj ET
+BT /F2 10.50 Tf 0.120 0.250 0.690 rg 46.00 266.10 Td (Recommended Folder Structure Inside Your Project) Tj ET
+BT /F1 8.50 Tf 0.45 0.50 0.58 rg 46.00 24.00 Td (RxHandBD-ML Integration Guide  |  Page 1 of 4) Tj ET
+endstream endobj
+8 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 9 0 R >> endobj
+9 0 obj << /Length 5855 >> stream
+0.060 0.090 0.160 rg 0.200 0.250 0.330 RG 0.70 w 46.00 551.15 503.28 248.74 re B
+BT /F3 8.10 Tf 0.900 0.940 0.980 rg 56.00 787.89 Td (your-project/) Tj ET
+BT /F3 8.10 Tf 0.900 0.940 0.980 rg 56.00 776.71 Td (|-- app.py                     \(or server.py / index.js\)) Tj ET
+BT /F3 8.10 Tf 0.900 0.940 0.980 rg 56.00 765.53 Td (`-- rx_ocr/                    \(copied from C:\\Users\\HP\\OneDrive\\Desktop\\MODEL\)) Tj ET
+BT /F3 8.10 Tf 0.900 0.940 0.980 rg 56.00 754.36 Td (    |-- predict.py) Tj ET
+BT /F3 8.10 Tf 0.900 0.940 0.980 rg 56.00 743.18 Td (    |-- requirements.txt) Tj ET
+BT /F3 8.10 Tf 0.900 0.940 0.980 rg 56.00 732.00 Td (    |-- checkpoints/) Tj ET
+BT /F3 8.10 Tf 0.900 0.940 0.980 rg 56.00 720.82 Td (    |   |-- best_model.pt) Tj ET
+BT /F3 8.10 Tf 0.900 0.940 0.980 rg 56.00 709.64 Td (    |   |-- serescrnn_f1.pt) Tj ET
+BT /F3 8.10 Tf 0.900 0.940 0.980 rg 56.00 698.47 Td (    |   |-- serescrnn_lstm_f2.pt) Tj ET
+BT /F3 8.10 Tf 0.900 0.940 0.980 rg 56.00 687.29 Td (    |   |-- hybrid64_f3.pt) Tj ET
+BT /F3 8.10 Tf 0.900 0.940 0.980 rg 56.00 676.11 Td (    |   |-- hybrid64_lstm_f4.pt) Tj ET
+BT /F3 8.10 Tf 0.900 0.940 0.980 rg 56.00 664.93 Td (    |   |-- charset.json) Tj ET
+BT /F3 8.10 Tf 0.900 0.940 0.980 rg 56.00 653.75 Td (    |   |-- lm_stats.json) Tj ET
+BT /F3 8.10 Tf 0.900 0.940 0.980 rg 56.00 642.58 Td (    |   `-- train_vocab.json) Tj ET
+BT /F3 8.10 Tf 0.900 0.940 0.980 rg 56.00 631.40 Td (    `-- src/) Tj ET
+BT /F3 8.10 Tf 0.900 0.940 0.980 rg 56.00 620.22 Td (        |-- __init__.py) Tj ET
+BT /F3 8.10 Tf 0.900 0.940 0.980 rg 56.00 609.04 Td (        |-- charset.py) Tj ET
+BT /F3 8.10 Tf 0.900 0.940 0.980 rg 56.00 597.86 Td (        |-- config.py) Tj ET
+BT /F3 8.10 Tf 0.900 0.940 0.980 rg 56.00 586.69 Td (        |-- decode.py) Tj ET
+BT /F3 8.10 Tf 0.900 0.940 0.980 rg 56.00 575.51 Td (        |-- model.py) Tj ET
+BT /F3 8.10 Tf 0.900 0.940 0.980 rg 56.00 564.33 Td (        `-- preprocess.py) Tj ET
+BT /F2 12.50 Tf 0.060 0.110 0.250 rg 46.00 535.15 Td (3. Environment Setup) Tj ET
+0.150 0.390 0.920 rg 46.00 530.15 503.28 1.30 re f
+BT /F2 9.50 Tf 0.150 0.390 0.920 rg 50.00 517.15 Td (-) Tj ET
+BT /F2 9.50 Tf 0.120 0.160 0.230 rg 60.00 517.15 Td (Option 1 \(Reuse existing venv\)) Tj ET
+BT /F1 9.50 Tf 0.120 0.160 0.230 rg 60.00 503.85 Td (Run directly with C:\\Users\\HP\\.gemini\\antigravity\\scratch\\rxhandbd-ml\\.venv\\Scripts\\python.exe) Tj ET
+BT /F2 9.50 Tf 0.150 0.390 0.920 rg 50.00 487.55 Td (-) Tj ET
+BT /F2 9.50 Tf 0.120 0.160 0.230 rg 60.00 487.55 Td (Option 2 \(Install in your own venv\)) Tj ET
+BT /F1 9.50 Tf 0.120 0.160 0.230 rg 60.00 474.25 Td (Create a Python virtual environment in your project and install requirements.txt:) Tj ET
+0.060 0.090 0.160 rg 0.200 0.250 0.330 RG 0.70 w 46.00 416.42 503.28 47.53 re B
+BT /F3 8.10 Tf 0.900 0.940 0.980 rg 56.00 451.95 Td (python -m venv .venv) Tj ET
+BT /F3 8.10 Tf 0.900 0.940 0.980 rg 56.00 440.77 Td (.\\.venv\\Scripts\\Activate.ps1) Tj ET
+BT /F3 8.10 Tf 0.900 0.940 0.980 rg 56.00 429.60 Td (pip install -r rx_ocr\\requirements.txt) Tj ET
+BT /F2 12.50 Tf 0.060 0.110 0.250 rg 46.00 400.42 Td (4. Integration Option A: Direct Python Import \(Recommended for Python Apps\)) Tj ET
+0.150 0.390 0.920 rg 46.00 395.42 503.28 1.30 re f
+BT /F1 9.60 Tf 0.120 0.160 0.230 rg 46.00 382.42 Td (For FastAPI, Flask, Django, Streamlit, or desktop Python scripts, instantiate PrescriptionRecognizer) Tj ET
+BT /F1 9.60 Tf 0.120 0.160 0.230 rg 46.00 368.79 Td (ONCE at startup so best_model.pt stays cached in memory, then call predict_image\(\) per request.) Tj ET
+0.060 0.090 0.160 rg 0.200 0.250 0.330 RG 0.70 w 46.00 120.59 503.28 237.56 re B
+BT /F3 8.10 Tf 0.900 0.940 0.980 rg 56.00 346.15 Td (import sys) Tj ET
+BT /F3 8.10 Tf 0.900 0.940 0.980 rg 56.00 334.98 Td (from pathlib import Path) Tj ET
+BT /F3 8.10 Tf 0.900 0.940 0.980 rg 56.00 323.80 Td () Tj ET
+BT /F3 8.10 Tf 0.900 0.940 0.980 rg 56.00 312.62 Td (RX_DIR = Path\(__file__\).resolve\(\).parent / "rx_ocr") Tj ET
+BT /F3 8.10 Tf 0.900 0.940 0.980 rg 56.00 301.44 Td (sys.path.insert\(0, str\(RX_DIR\)\)) Tj ET
+BT /F3 8.10 Tf 0.900 0.940 0.980 rg 56.00 290.26 Td () Tj ET
+BT /F3 8.10 Tf 0.900 0.940 0.980 rg 56.00 279.09 Td (from predict import PrescriptionRecognizer) Tj ET
+BT /F3 8.10 Tf 0.900 0.940 0.980 rg 56.00 267.91 Td () Tj ET
+BT /F3 8.10 Tf 0.900 0.940 0.980 rg 56.00 256.73 Td (# 1. Load 5-model ensemble + Char 4-gram LM once at startup) Tj ET
+BT /F3 8.10 Tf 0.900 0.940 0.980 rg 56.00 245.55 Td (recognizer = PrescriptionRecognizer\(\)) Tj ET
+BT /F3 8.10 Tf 0.900 0.940 0.980 rg 56.00 234.37 Td () Tj ET
+BT /F3 8.10 Tf 0.900 0.940 0.980 rg 56.00 223.20 Td (# 2. Run open-vocabulary prediction \(works on new/unseen medicine names\)) Tj ET
+BT /F3 8.10 Tf 0.900 0.940 0.980 rg 56.00 212.02 Td (result = recognizer.predict_image\("crop.jpg", beam_width=25, use_lexicon=False\)) Tj ET
+BT /F3 8.10 Tf 0.900 0.940 0.980 rg 56.00 200.84 Td (print\(result["prediction"]\)) Tj ET
+BT /F3 8.10 Tf 0.900 0.940 0.980 rg 56.00 189.66 Td (# Returns: {"image": "crop.jpg", "prediction": "Losita", "greedy": "Losita", "beam": "Losita", "mod) Tj ET
+BT /F3 8.10 Tf 0.900 0.940 0.980 rg 56.00 178.48 Td (  els_used": 5}) Tj ET
+BT /F3 8.10 Tf 0.900 0.940 0.980 rg 56.00 167.31 Td () Tj ET
+BT /F3 8.10 Tf 0.900 0.940 0.980 rg 56.00 156.13 Td (# 3. Optional: snap close matches to known medicine dictionary) Tj ET
+BT /F3 8.10 Tf 0.900 0.940 0.980 rg 56.00 144.95 Td (result_lex = recognizer.predict_image\("crop.jpg", use_lexicon=True, min_lexicon_score=89.0\)) Tj ET
+BT /F3 8.10 Tf 0.900 0.940 0.980 rg 56.00 133.77 Td (print\(result_lex["prediction"], result_lex.get\("lexicon_score"\)\)) Tj ET
+BT /F2 10.50 Tf 0.120 0.250 0.690 rg 46.00 106.59 Td (Predicting Directly from an In-Memory PIL Image) Tj ET
+BT /F1 8.50 Tf 0.45 0.50 0.58 rg 46.00 24.00 Td (RxHandBD-ML Integration Guide  |  Page 2 of 4) Tj ET
+endstream endobj
+10 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 11 0 R >> endobj
+11 0 obj << /Length 5132 >> stream
+0.060 0.090 0.160 rg 0.200 0.250 0.330 RG 0.70 w 46.00 730.00 503.28 69.89 re B
+BT /F3 8.10 Tf 0.900 0.940 0.980 rg 56.00 787.89 Td (from PIL import Image) Tj ET
+BT /F3 8.10 Tf 0.900 0.940 0.980 rg 56.00 776.71 Td () Tj ET
+BT /F3 8.10 Tf 0.900 0.940 0.980 rg 56.00 765.53 Td (pil_img = Image.open\("crop.jpg"\)) Tj ET
+BT /F3 8.10 Tf 0.900 0.940 0.980 rg 56.00 754.36 Td (res = recognizer.predict_pil\(pil_img, beam_width=25, use_lexicon=False\)) Tj ET
+BT /F3 8.10 Tf 0.900 0.940 0.980 rg 56.00 743.18 Td (print\(res["prediction"]\)) Tj ET
+BT /F2 12.50 Tf 0.060 0.110 0.250 rg 46.00 714.00 Td (5. Integration Option B: REST API \(For React, Next.js, Flutter, Android, iOS\)) Tj ET
+0.150 0.390 0.920 rg 46.00 709.00 503.28 1.30 re f
+BT /F1 9.60 Tf 0.120 0.160 0.230 rg 46.00 696.00 Td (For web or mobile apps, wrap PrescriptionRecognizer in a small FastAPI server \(api.py\) so frontend code) Tj ET
+BT /F1 9.60 Tf 0.120 0.160 0.230 rg 46.00 682.37 Td (sends an image upload to /predict and receives JSON back.) Tj ET
+0.060 0.090 0.160 rg 0.200 0.250 0.330 RG 0.70 w 46.00 389.46 503.28 282.27 re B
+BT /F3 8.10 Tf 0.900 0.940 0.980 rg 56.00 659.74 Td (# Install API dependencies:  pip install fastapi uvicorn python-multipart) Tj ET
+BT /F3 8.10 Tf 0.900 0.940 0.980 rg 56.00 648.56 Td (import io, sys) Tj ET
+BT /F3 8.10 Tf 0.900 0.940 0.980 rg 56.00 637.38 Td (from pathlib import Path) Tj ET
+BT /F3 8.10 Tf 0.900 0.940 0.980 rg 56.00 626.20 Td (from fastapi import FastAPI, File, Query, UploadFile) Tj ET
+BT /F3 8.10 Tf 0.900 0.940 0.980 rg 56.00 615.02 Td (from fastapi.middleware.cors import CORSMiddleware) Tj ET
+BT /F3 8.10 Tf 0.900 0.940 0.980 rg 56.00 603.85 Td (from PIL import Image) Tj ET
+BT /F3 8.10 Tf 0.900 0.940 0.980 rg 56.00 592.67 Td () Tj ET
+BT /F3 8.10 Tf 0.900 0.940 0.980 rg 56.00 581.49 Td (RX_DIR = Path\(__file__\).resolve\(\).parent / "rx_ocr") Tj ET
+BT /F3 8.10 Tf 0.900 0.940 0.980 rg 56.00 570.31 Td (sys.path.insert\(0, str\(RX_DIR\)\)) Tj ET
+BT /F3 8.10 Tf 0.900 0.940 0.980 rg 56.00 559.13 Td (from predict import PrescriptionRecognizer) Tj ET
+BT /F3 8.10 Tf 0.900 0.940 0.980 rg 56.00 547.96 Td () Tj ET
+BT /F3 8.10 Tf 0.900 0.940 0.980 rg 56.00 536.78 Td (app = FastAPI\(title="RxHandBD OCR API"\)) Tj ET
+BT /F3 8.10 Tf 0.900 0.940 0.980 rg 56.00 525.60 Td (app.add_middleware\(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"]\)) Tj ET
+BT /F3 8.10 Tf 0.900 0.940 0.980 rg 56.00 514.42 Td () Tj ET
+BT /F3 8.10 Tf 0.900 0.940 0.980 rg 56.00 503.24 Td (recognizer = PrescriptionRecognizer\() Tj ET
+BT /F3 8.10 Tf 0.900 0.940 0.980 rg 56.00 492.07 Td (    charset_path=RX_DIR / "checkpoints" / "charset.json",) Tj ET
+BT /F3 8.10 Tf 0.900 0.940 0.980 rg 56.00 480.89 Td (    vocab_path=RX_DIR / "checkpoints" / "train_vocab.json",) Tj ET
+BT /F3 8.10 Tf 0.900 0.940 0.980 rg 56.00 469.71 Td (    lm_path=RX_DIR / "checkpoints" / "lm_stats.json",) Tj ET
+BT /F3 8.10 Tf 0.900 0.940 0.980 rg 56.00 458.53 Td (\)) Tj ET
+BT /F3 8.10 Tf 0.900 0.940 0.980 rg 56.00 447.35 Td () Tj ET
+BT /F3 8.10 Tf 0.900 0.940 0.980 rg 56.00 436.18 Td (@app.post\("/predict"\)) Tj ET
+BT /F3 8.10 Tf 0.900 0.940 0.980 rg 56.00 425.00 Td (async def predict\(file: UploadFile = File\(...\), use_lexicon: bool = Query\(False\)\):) Tj ET
+BT /F3 8.10 Tf 0.900 0.940 0.980 rg 56.00 413.82 Td (    pil_img = Image.open\(io.BytesIO\(await file.read\(\)\)\)) Tj ET
+BT /F3 8.10 Tf 0.900 0.940 0.980 rg 56.00 402.64 Td (    return recognizer.predict_pil\(pil_img, beam_width=25, use_lexicon=use_lexicon\)) Tj ET
+BT /F1 9.60 Tf 0.120 0.160 0.230 rg 46.00 379.46 Td (Start the server and call it from JavaScript / React / Flutter:) Tj ET
+0.060 0.090 0.160 rg 0.200 0.250 0.330 RG 0.70 w 46.00 243.05 503.28 125.78 re B
+BT /F3 8.10 Tf 0.900 0.940 0.980 rg 56.00 356.83 Td (# Terminal:) Tj ET
+BT /F3 8.10 Tf 0.900 0.940 0.980 rg 56.00 345.65 Td (uvicorn api:app --host 127.0.0.1 --port 8000) Tj ET
+BT /F3 8.10 Tf 0.900 0.940 0.980 rg 56.00 334.48 Td () Tj ET
+BT /F3 8.10 Tf 0.900 0.940 0.980 rg 56.00 323.30 Td (# JavaScript / React fetch\(\):) Tj ET
+BT /F3 8.10 Tf 0.900 0.940 0.980 rg 56.00 312.12 Td (const form = new FormData\(\);) Tj ET
+BT /F3 8.10 Tf 0.900 0.940 0.980 rg 56.00 300.94 Td (form.append\("file", imageFile\);) Tj ET
+BT /F3 8.10 Tf 0.900 0.940 0.980 rg 56.00 289.76 Td (const url = "http://127.0.0.1:8000/predict?use_lexicon=false";) Tj ET
+BT /F3 8.10 Tf 0.900 0.940 0.980 rg 56.00 278.59 Td (const r = await fetch\(url, { method: "POST", body: form }\);) Tj ET
+BT /F3 8.10 Tf 0.900 0.940 0.980 rg 56.00 267.41 Td (const data = await r.json\(\);) Tj ET
+BT /F3 8.10 Tf 0.900 0.940 0.980 rg 56.00 256.23 Td (console.log\(data.prediction\);) Tj ET
+BT /F2 12.50 Tf 0.060 0.110 0.250 rg 46.00 227.05 Td (6. Integration Option C: CLI / Subprocess \(Node.js, Electron, Java, C#\)) Tj ET
+0.150 0.390 0.920 rg 46.00 222.05 503.28 1.30 re f
+BT /F1 9.60 Tf 0.120 0.160 0.230 rg 46.00 209.05 Td (Call predict.py directly as a command; it prints one JSON line per image \(accepts files or a directory\):) Tj ET
+BT /F1 8.50 Tf 0.45 0.50 0.58 rg 46.00 24.00 Td (RxHandBD-ML Integration Guide  |  Page 3 of 4) Tj ET
+endstream endobj
+12 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 13 0 R >> endobj
+13 0 obj << /Length 3214 >> stream
+0.060 0.090 0.160 rg 0.200 0.250 0.330 RG 0.70 w 46.00 651.75 503.28 148.14 re B
+BT /F3 8.10 Tf 0.900 0.940 0.980 rg 56.00 787.89 Td (# CLI examples:) Tj ET
+BT /F3 8.10 Tf 0.900 0.940 0.980 rg 56.00 776.71 Td (python rx_ocr\\predict.py "crop.jpg") Tj ET
+BT /F3 8.10 Tf 0.900 0.940 0.980 rg 56.00 765.53 Td (python rx_ocr\\predict.py --beam-width 10 --lexicon "folder_of_crops/") Tj ET
+BT /F3 8.10 Tf 0.900 0.940 0.980 rg 56.00 754.36 Td () Tj ET
+BT /F3 8.10 Tf 0.900 0.940 0.980 rg 56.00 743.18 Td (# Node.js example:) Tj ET
+BT /F3 8.10 Tf 0.900 0.940 0.980 rg 56.00 732.00 Td (const { execFile } = require\("child_process"\);) Tj ET
+BT /F3 8.10 Tf 0.900 0.940 0.980 rg 56.00 720.82 Td (const PY = "C:\\\\Users\\\\HP\\\\.gemini\\\\antigravity\\\\scratch\\\\rxhandbd-ml\\\\.venv\\\\Scripts\\\\python.exe";) Tj ET
+BT /F3 8.10 Tf 0.900 0.940 0.980 rg 56.00 709.64 Td (const SCRIPT = "C:\\\\Users\\\\HP\\\\OneDrive\\\\Desktop\\\\MODEL\\\\predict.py";) Tj ET
+BT /F3 8.10 Tf 0.900 0.940 0.980 rg 56.00 698.47 Td (execFile\(PY, [SCRIPT, "path/to/crop.jpg"], \(err, stdout\) => {) Tj ET
+BT /F3 8.10 Tf 0.900 0.940 0.980 rg 56.00 687.29 Td (  if \(err\) throw err;) Tj ET
+BT /F3 8.10 Tf 0.900 0.940 0.980 rg 56.00 676.11 Td (  console.log\(JSON.parse\(stdout.trim\(\)\).prediction\);) Tj ET
+BT /F3 8.10 Tf 0.900 0.940 0.980 rg 56.00 664.93 Td (}\);) Tj ET
+1.000 0.980 0.920 rg 46.00 609.75 503.28 38.00 re f
+0.850 0.470 0.020 rg 46.00 609.75 3.50 38.00 re f
+BT /F1 9.20 Tf 0.120 0.160 0.230 rg 58.00 634.75 Td (Performance Note: CLI invocations reload PyTorch on every call \(~1-2s startup\). Use Option A or Option B) Tj ET
+BT /F1 9.20 Tf 0.120 0.160 0.230 rg 58.00 621.75 Td (for live interactive apps.) Tj ET
+BT /F2 12.50 Tf 0.060 0.110 0.250 rg 46.00 593.75 Td (7. Best Practices & Tips) Tj ET
+0.150 0.390 0.920 rg 46.00 588.75 503.28 1.30 re f
+BT /F2 9.50 Tf 0.150 0.390 0.920 rg 50.00 575.75 Td (-) Tj ET
+BT /F2 9.50 Tf 0.120 0.160 0.230 rg 60.00 575.75 Td (Single cropped word per image) Tj ET
+BT /F1 9.50 Tf 0.120 0.160 0.230 rg 60.00 562.45 Td (The model expects cropped single medicine words/phrases \(dark ink on light background\). Full) Tj ET
+BT /F1 9.50 Tf 0.120 0.160 0.230 rg 60.00 549.15 Td (prescription sheets must be cropped per medicine line first.) Tj ET
+BT /F2 9.50 Tf 0.150 0.390 0.920 rg 50.00 532.85 Td (-) Tj ET
+BT /F2 9.50 Tf 0.120 0.160 0.230 rg 60.00 532.85 Td (Custom medicine lexicon) Tj ET
+BT /F1 9.50 Tf 0.120 0.160 0.230 rg 60.00 519.55 Td (checkpoints/train_vocab.json is a plain JSON list of medicine names. You can add your own pharmacy) Tj ET
+BT /F1 9.50 Tf 0.120 0.160 0.230 rg 60.00 506.25 Td (catalog there without retraining the model, then set use_lexicon=True.) Tj ET
+BT /F2 9.50 Tf 0.150 0.390 0.920 rg 50.00 489.95 Td (-) Tj ET
+BT /F2 9.50 Tf 0.120 0.160 0.230 rg 60.00 489.95 Td (Case-insensitive matching) Tj ET
+BT /F1 9.50 Tf 0.120 0.160 0.230 rg 60.00 476.65 Td (Training data uses mixed casing \(e.g. Napa and napa\). Compare predictions case-insensitively when) Tj ET
+BT /F1 9.50 Tf 0.120 0.160 0.230 rg 60.00 463.35 Td (matching against your medicine database.) Tj ET
+BT /F1 8.50 Tf 0.45 0.50 0.58 rg 46.00 24.00 Td (RxHandBD-ML Integration Guide  |  Page 4 of 4) Tj ET
+endstream endobj
+xref
+0 14
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000135 00000 n 
+0000000205 00000 n 
+0000000280 00000 n 
+0000000348 00000 n 
+0000000500 00000 n 
+0000007447 00000 n 
+0000007599 00000 n 
+0000013506 00000 n 
+0000013660 00000 n 
+0000018845 00000 n 
+0000018999 00000 n 
+trailer << /Size 14 /Root 1 0 R >>
+startxref
+22266
+%%EOF
