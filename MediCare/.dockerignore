@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.env.*
+checkpoints/last_*.pt
+outputs/*.npz
+data/patient_tools.sqlite*
+*.sqlite-shm
+*.sqlite-wal
+*.pdf

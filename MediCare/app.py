@@ -2,6 +2,7 @@ import argparse
 import csv
 import json
 import mimetypes
+import os
 import sys
 import urllib.parse
 from http import HTTPStatus
@@ -32,7 +33,11 @@ WEB_DIR = PROJECT_ROOT / "web"
 TEST_SET_DIR = DEFAULT_DATA_DIR / "Test_Set"
 TEST_PREDS_CSV = OUTPUTS_DIR / "test_predictions.csv"
 BD_DB_PATH = PROJECT_ROOT / "data" / "bd_medicines.sqlite"
-PATIENT_DB_PATH = PROJECT_ROOT / "data" / "patient_tools.sqlite"
+PATIENT_DB_PATH = (
+    Path("/tmp") / "patient_tools.sqlite"
+    if os.environ.get("VERCEL")
+    else PROJECT_ROOT / "data" / "patient_tools.sqlite"
+)
 
 MAX_BODY_BYTES = 16 * 1024 * 1024  # 16 MB
 
@@ -700,16 +705,49 @@ def make_handler(service: InferenceService):
     return RequestHandler
 
 
+_SERVICE: Any = None
+
+
+def _get_service() -> InferenceService:
+    global _SERVICE
+    if _SERVICE is None:
+        _SERVICE = InferenceService()
+    return _SERVICE
+
+
+class handler(BaseHTTPRequestHandler):
+    """Top-level HTTP handler export for serverless runtimes (e.g., Vercel Python)."""
+
+    protocol_version = "HTTP/1.1"
+
+    def _delegate(self, method: str) -> None:
+        cls = make_handler(_get_service())
+        self.__class__ = cls
+        getattr(self, method)()
+
+    def do_GET(self) -> None:
+        self._delegate("do_GET")
+
+    def do_POST(self) -> None:
+        self._delegate("do_POST")
+
+    def do_DELETE(self) -> None:
+        self._delegate("do_DELETE")
+
+    def do_OPTIONS(self) -> None:
+        self._delegate("do_OPTIONS")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(
         description="RxHandBD-ML Interactive Prescription Recognition Web UI"
     )
-    parser.add_argument("--host", default="127.0.0.1")
-    parser.add_argument("--port", type=int, default=7860)
+    parser.add_argument("--host", default=os.environ.get("HOST", "127.0.0.1"))
+    parser.add_argument("--port", type=int, default=int(os.environ.get("PORT", "7860")))
     args = parser.parse_args()
 
     print("Loading 5-model RxHandBD-ML ensemble...")
-    service = InferenceService()
+    service = _get_service()
     print(
         f"Loaded {len(service.recognizer.models)} models in {service.load_seconds}s "
         f"(lexicon={len(service.recognizer.lexicon)} words, samples={len(service.samples)}, "
